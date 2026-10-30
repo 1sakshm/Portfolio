@@ -295,7 +295,7 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
   /__     __/
      \\___/`}</pre>
             The Hat is a single tile that covers the plane but never periodically.{' '}
-            <A href={PUBLICATIONS[0].url}>My proof uses φ.</A>
+            <A href={PUBLICATIONS.find((p) => p.title.includes('Hat Tile'))!.url}>My note on it uses φ.</A>
           </>,
         );
       case 'phi':

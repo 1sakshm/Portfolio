@@ -4,6 +4,19 @@ import { useEffect, useRef, useState } from 'react';
 const bar = (n: number, of: number, on = '▓', off = '░') => on.repeat(n) + off.repeat(Math.max(0, of - n));
 
 const DEMOS: Record<string, (t: number) => string> = {
+  // a face glancing at and away from the camera, classified on each frame
+  fewgaze(t) {
+    const at = Math.floor(t / 6) % 2 === 0;
+    const eyes = at ? '(◉ ◉)' : '(◔ ◔)';
+    return ` ${eyes}  ${at ? '→ camera' : '→ away  '}\n eye contact? ${at ? 'yes' : 'no '}\n 9 geometry features\n AUROC 0.81, unseen people`;
+  },
+  // features matched between the old sheet and the modern map
+  mapalign(t) {
+    const i = t % 24;
+    const n = Math.min(6, Math.floor(i / 2));
+    const dots = '·'.repeat(n) + ' '.repeat(6 - n);
+    return ` 1926 ┌──────┐  osm ┌──────┐\n      │${dots}│ ───► │${dots}│\n      └──────┘      └──────┘\n ${n < 6 ? 'matching features...' : 'LoFTR median err 53.9 m'}`;
+  },
   // a memory game clearing pair by pair
   utopia(t) {
     const sym = ['◆', '●', '▲', '■', '★', '♥'];

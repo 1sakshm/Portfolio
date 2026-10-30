@@ -247,10 +247,10 @@ export default function App() {
             <div>
               <p className="lead">{PROFILE.intro}</p>
               <p>
-                That has meant a learning platform for neurodivergent students, a way to type with your eyes, and a
-                study of which chart colours survive colour blindness. Alongside it I have proved a result about
-                aperiodic tilings, written a book on 3D simulation in Unity, and mentored 40+ students on climate
-                research.
+                That has meant a study of how few labels it takes to detect eye contact, a way to type with your
+                eyes, a learning platform for neurodivergent students, and a study of which chart colours survive
+                colour blindness. Alongside it I have written an exploratory note on aperiodic tilings and a book on 3D
+                simulation in Unity, and mentored 40+ students on climate research.
               </p>
               <p className="edu">
                 <b>{EDUCATION.school}</b>
@@ -307,7 +307,9 @@ export default function App() {
 
         <Section id="opensource">
           <p className="lead narrow">
-            I send fixes to projects I use or admire, mostly mathematical software and research tooling.
+            I send fixes to projects I use or admire, mostly computer vision libraries and mathematical software.
+            Most of it is in kornia: 37 merged pull requests, largely in 3D geometry.{' '}
+            <a href="/kornia.html">My five best PRs and five best reviews, explained</a>.
           </p>
           <OpenSource />
         </Section>

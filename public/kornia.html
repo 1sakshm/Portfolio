@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kornia contributions — Saksham Sharma</title>
+<meta name="description" content="My five most useful merged pull requests and five most useful reviews in kornia, the computer vision library for PyTorch, explained in my own words.">
+<meta name="theme-color" content="#12142a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#12142a; --surface:#1a1d3a; --line:#2d3160; --text:#ece8dc; --muted:#a3a6c8; --accent:#f0a63a; --accent-2:#6cc0f0;
+  --mono:'Martian Mono',ui-monospace,Menlo,monospace; --sans:'IBM Plex Mono',ui-monospace,Menlo,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.75 var(--sans); }
+main { max-width:760px; margin:0 auto; padding:48px 16px 72px; }
+.back { font-family:var(--mono); font-size:13px; color:var(--muted); text-decoration:none; }
+.back:hover { color:var(--accent); }
+h1 { font-family:var(--mono); font-size:clamp(22px,4vw,30px); line-height:1.3; margin:24px 0 12px; }
+h2 { font-family:var(--mono); font-size:19px; color:var(--accent); margin:40px 0 8px; }
+h3 { font-size:16px; margin:32px 0 6px; color:var(--text); }
+p, li { color:var(--text); }
+ul { padding-left:20px; }
+li { margin:6px 0; }
+b { font-weight:600; }
+a { color:var(--accent-2); }
+a:hover { color:var(--accent); }
+code { font-family:var(--mono); font-size:0.88em; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/">← saksharma.tech</a>
+<h1>My Kornia Contributions: Top 5 PRs and Top 5 Reviews</h1>
+<p>Kornia is an open-source computer vision library built on PyTorch. It covers image transforms, geometry, data augmentation and similar tools. As of 30 Oct 2026 I have <b>37 merged PRs</b> there, and I have reviewed <b>19 PRs from other contributors</b>. Below are the five of each that mattered most, ranked by real-world impact.</p>
+<hr>
+<h2>Top 5 Merged PRs</h2>
+<h3>1. Padding no longer changes how many channels an image has (<a href="https://github.com/kornia/kornia/pull/6023">#6023</a>)</h3>
+<p>When you rotate or warp an image, the empty corners get filled with a padding colour. Kornia had several bugs here. If you gave a padding colour with the wrong number of values, the output picked up extra channels: a grayscale image could come back as a 3-channel image without any error. <code>warp_perspective</code> was worse, because it assumed every image was RGB, so grayscale images gained channels even when no padding colour was set. Segmentation masks in augmentation pipelines also had a problem: they were padded with the <i>image's</i> colours, so a 1-channel mask turned into a 3-channel mask with colours painted into its edges.</p>
+<p>I made the padding colour match the image's channel count, with a clear error when it doesn't. I made <code>warp_perspective</code> follow the same rules as <code>warp_affine</code>, and masks now pad with zero by default. Calls that were already correct give exactly the same result as before.</p>
+<h3>2. Camera-geometry solvers stay accurate under mixed precision (<a href="https://github.com/kornia/kornia/pull/6147">#6147</a>, with follow-up <a href="https://github.com/kornia/kornia/pull/6169">#6169</a>)</h3>
+<p>Mixed precision (autocast) is a common way to speed up training: PyTorch runs some maths in low-precision number formats such as bfloat16. That's fine for neural networks but bad for geometry solvers, which need precise matrix maths. Under autocast, Kornia's essential-matrix decomposition returned rotation matrices that were no longer proper rotations. In one test the triangulated 3D points moved by up to 0.2 units.</p>
+<p>I made these solvers turn autocast off internally, so they always compute at full precision whatever the caller has enabled. Kornia's TorchScript support doesn't allow that kind of block, so I also restructured the code to keep it working there. Follow-up <a href="https://github.com/kornia/kornia/pull/6169">#6169</a> did the same for PnP (estimating camera pose) and <code>get_perspective_transform</code>. Before that fix, PnP crashed outright and the perspective transform was off by more than a pixel.</p>
+<h3>3. Histogram matching no longer overflows or returns NaN (<a href="https://github.com/kornia/kornia/pull/5878">#5878</a>)</h3>
+<p>Histogram matching changes one image's colour distribution to match another's. Kornia counted pixels using the image's own number type. For an 8-bit image the count wraps around after 255, and half-precision floats can't count exactly past a few thousand. A 64×64 8-bit image came back completely NaN, and a 50×50 one had pixel values above the valid range.</p>
+<p>I changed the counting to use 64-bit integers and the interpolation to use proper floating point. I also guarded a divide-by-zero I found along the way, which could appear even in float32 with very large images.</p>
+<h3>4. RandomCrop raises an error instead of quietly upscaling (<a href="https://github.com/kornia/kornia/pull/6303">#6303</a>)</h3>
+<p>If you asked <code>RandomCrop</code> for a crop larger than the image and didn't enable padding, it didn't crop at all. It quietly stretched the whole image up to the requested size, which is the opposite of what a crop should do. Training pipelines could run like this for a long time without anyone noticing.</p>
+<p>Following the plan the maintainers approved on the issue, it now raises a clear error that explains the fix (enable <code>pad_if_needed</code>, or crop smaller). I also covered edge cases: a crop that fits after explicit padding still works, and the error fires even when the augmentation probability is 0. That way a pipeline fails on its first call instead of at random. This is a deliberate <b>breaking change</b>, labelled as such.</p>
+<h3>5. TranslateX/TranslateY move by a fraction of the image, not by pixels (<a href="https://github.com/kornia/kornia/pull/6216">#6216</a>)</h3>
+<p>The translation augmentations read the same "magnitude" setting in two different units. When the value was sampled at random, it meant a fraction of the image width. When it was set directly, including the default learnable value of 0.2, it was treated as <b>pixels</b>. So <code>TranslateX()</code> by default shifted the image by a fifth of a pixel, which is nothing, and the learned magnitude was capped at half a pixel.</p>
+<p>I put the conversion in one place, so a set magnitude is now also a fraction of the image, and it stays differentiable so it can still be learned. <code>RandAugment</code> had been working around the bug on its own, so I removed that workaround. I checked that <code>RandAugment</code>, <code>TrivialAugment</code> and <code>AutoAugment</code> give bit-for-bit identical outputs before and after.</p>
+<p><b>Honourable mentions:</b> <a href="https://github.com/kornia/kornia/pull/6078">#6078</a> (<code>random_apply</code> could pick augmentations the user had given a weight of zero, or crash), <a href="https://github.com/kornia/kornia/pull/6365">#6365</a> (AdaLAM feature matching repeated 8 of its 128 RANSAC guesses in every region), <a href="https://github.com/kornia/kornia/pull/6362">#6362</a> (NMS dropped boxes because two zero-area boxes produced <code>0/0 = NaN</code>), and <a href="https://github.com/kornia/kornia/pull/6041">#6041</a> (exporting and re-importing a channels-last image through DLPack mixed up its height, width and channels).</p>
+<hr>
+<h2>Top 5 Reviews</h2>
+<p>My usual method: run the PR's new tests against <code>main</code> to confirm they actually catch the bug, then go looking for side effects the author didn't mention.</p>
+<h3>1. Caught a shape regression in <code>affine3d</code> broadcasting (<a href="https://github.com/kornia/kornia/pull/6338">#6338</a>, by Vaishnavi220506)</h3>
+<p>The PR let one 3D volume be warped by a batch of transforms. The idea was sound, but the new code treated the first dimension of the matrix as the batch size. For a single unbatched <code>(3, 4)</code> matrix, that dimension is the number of rows. So a call that used to return <code>(2, 4, 5, 6)</code> suddenly returned a batch of 3. I showed the before/after output and suggested two fixes: only broadcast when the matrix is actually batched, or validate its shape first. I also pointed out that the 2D <code>affine</code> already had the same quirk, which could be fixed in a separate PR.</p>
+<h3>2. Showed that a "fix" introduced a crash (<a href="https://github.com/kornia/kornia/pull/6309">#6309</a>, by Vaishnavi220506)</h3>
+<p>The PR said <code>ObjectDetector.visualize</code> failed when the image was on a GPU, and moved the boxes onto the image's device to fix it. I couldn't reproduce the original failure. The drawing code only reads the box coordinates back to the CPU, so CPU boxes with a GPU image were already fine. Then I found that the change itself broke a call that worked on <code>main</code>: it now raised <code>Cannot copy out of meta tensor</code>. The new test only passed because it swapped the real drawing function for a fake one, so it checked an internal detail rather than anything a user would see. I asked for a real traceback showing the original bug. If there wasn't one, I suggested describing the change for what it actually does (it removes a warning for detections that require gradients) and not calling it a device fix.</p>
+<h3>3. Pointed the fix at the bug users would actually hit (<a href="https://github.com/kornia/kornia/pull/5796">#5796</a>, by Areen3112)</h3>
+<p>The PR fixed an edge case: tiny float16 distances that came out as zero. While testing it I found a much more common problem that the same change also fixes. In float16, any distance of about 256 or more came back as <b>infinity</b>, because squaring the difference overflows float16's maximum (65504) before the square root. Keypoints given in pixel coordinates regularly fall in that range: the distance from <code>(0, 0)</code> to <code>(640, 480)</code> should be 800 but came out as <code>inf</code>, and the gradients were wrong too. I confirmed the branch fixes all of these, asked for an overflow test and a changelog entry, and reported separately an older bug where NaN inputs came back as <code>0.0</code>.</p>
+<h3>4. Showed that a deprecation would break code without warning (<a href="https://github.com/kornia/kornia/pull/6408">#6408</a>, by Talhax55z)</h3>
+<p>The PR deprecated an argument (<code>side</code>) that never did anything in <code>resize_to_be_divisible</code>. I traced one of its callers, <code>get_sample_images</code>, which passes <code>side</code> on to <i>both</i> functions. In one of them, <code>side</code> does change the result. So users would get a warning they can't see (deprecation warnings raised from inside the library are hidden by default), followed by a hard <code>TypeError</code> later when the argument is removed. I also pointed out that an explicit <code>side="short"</code> stayed silent, and suggested following the pattern of existing deprecations and the shared helper the project already has for this.</p>
+<h3>5. Found a regression test that didn't test anything (<a href="https://github.com/kornia/kornia/pull/6406">#6406</a>, by RinZ27)</h3>
+<p>The fix was correct: an error message had swapped the depth and height labels. But the new test passed on unpatched <code>main</code> too, because it only looked for the word "depth", which appears in the message either way. I ran it on a copy of <code>main</code> to confirm, then gave a stricter check that pins the actual value next to the label, and verified that it fails before the fix and passes after. I also noted two small issues in the same message: a missing space between sentences, and a size ordering that didn't match.</p>
+<p><b>Also worth noting:</b></p>
+<ul>
+<li><b><a href="https://github.com/kornia/kornia/pull/6407">#6407</a>:</b> stricter validation would start rejecting <code>torch.tensor(3)</code> and NumPy scalars that used to work. I suggested <code>operator.index</code>, with a separate check for bool tensors.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6285">#6285</a> / <a href="https://github.com/kornia/kornia/pull/6382">#6382</a>:</b> I reproduced the half-precision gradient fix in bilateral blur, flagged that the two PRs make the identical change, and asked for the Apple MPS limitation to be documented.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6379">#6379</a>:</b> this duplicated the older <a href="https://github.com/kornia/kornia/pull/4556">#4556</a>, and its <code>Closes <a href="https://github.com/kornia/kornia/pull/4503">#4503</a></code> would have closed the issue early, because the 3D warps were still off by 55 at their default setting.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6439">#6439</a>:</b> the fallback threshold was a fixed <code>1e-8</code>, so float16 inputs <i>near</i> the problem case still overflowed. I suggested a threshold that depends on the dtype.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6258">#6258</a>:</b> the test passed even without the fix on CPU, and CI has no GPU job. I suggested a CPU check that counts graph nodes (24 vs 6) so it pins the fix.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6245">#6245</a> / <a href="https://github.com/kornia/kornia/pull/6151">#6151</a>:</b> found merge conflicts with a newer docstring-style rule, plus changelog types that didn't match what the PRs actually change.</li>
+<li><b><a href="https://github.com/kornia/kornia/pull/6425">#6425</a> / <a href="https://github.com/kornia/kornia/pull/6411">#6411</a> / <a href="https://github.com/kornia/kornia/pull/6383">#6383</a> / <a href="https://github.com/kornia/kornia/pull/6437">#6437</a> / <a href="https://github.com/kornia/kornia/pull/6381">#6381</a> / <a href="https://github.com/kornia/kornia/pull/6434">#6434</a>:</b> approvals or near-approvals backed by full before/after testing in several dtypes, with small gaps flagged where I found them.</li>
+</ul>
+<footer>Written by Saksham Sharma, 30 Oct 2026. All pull requests: <a href="https://github.com/kornia/kornia/pulls?q=author%3A1sakshm">github.com/kornia/kornia/pulls?q=author:1sakshm</a></footer>
+</main>
+</body>
+</html>

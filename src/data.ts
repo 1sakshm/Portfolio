@@ -4,16 +4,16 @@ export const PROFILE = {
   name: 'Saksham Sharma',
   statement: 'I build software for the people technology tends to forget.',
   intro:
-    'Computer science student at BITS Pilani working across computer vision, human-computer interaction and machine learning. Most of what I make starts with an accessibility problem: a learner who cannot read the chart, a person who cannot use a keyboard.',
+    'Computer science student at BITS Pilani working on computer vision for human behaviour, such as gaze and other nonverbal cues, and on learning from few labels. A lot of what I make starts with an accessibility problem: a learner who cannot read the chart, a person who cannot use a keyboard.',
   email: 'sakshamcancode@gmail.com',
   resume: '/Saksham-Sharma-Resume.pdf',
   github: 'https://github.com/1sakshm',
   linkedin: 'https://linkedin.com/in/sakshm',
   x: 'https://x.com/SckSome',
   now: [
+    'waiting on reviews of two papers, at TMLR and CaGIS',
+    'fixing 3D geometry in kornia',
     'building games that train memory and attention',
-    'sending patches to SageMath and cBioPortal',
-    'reading about aperiodic tilings',
     'teaching a terminal to draw neural networks',
   ],
 };
@@ -30,6 +30,32 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'fewgaze',
+    name: 'FewGaze',
+    kind: 'Label-efficient eye-contact detection',
+    desc: 'How many labelled examples does it take to tell whether someone is looking at the camera, on people the model has never seen? Nine face-geometry features beat DINOv2, CLIP, L2CS-Net and a vision-language model at every label budget (AUROC 0.81 with all data). Layer probes show that foundation models carry gaze in middle-layer eye-patch tokens and lose it by the final layer. Paper under review at TMLR.',
+    tech: ['Python', 'PyTorch', 'MediaPipe', 'DINOv2', 'CLIP', 'scikit-learn'],
+    live: 'https://fewgaze.pages.dev',
+    code: 'https://github.com/1sakshm/fewgaze',
+  },
+  {
+    id: 'mapalign',
+    name: 'MapAlign',
+    kind: 'Registering a 1926 map',
+    desc: 'Aligns a 1926 Survey of India topographic sheet to OpenStreetMap and compares learned matching (LoFTR), classical matching (SIFT) and hand-picked control points, all scored in metres on the same held-out points. LoFTR reached a 53.9 m median error against 73.9 m for manual points, and SIFT failed. Paper under review at Cartography and Geographic Information Science.',
+    tech: ['Python', 'kornia (LoFTR)', 'OpenCV', 'MAGSAC++'],
+    code: 'https://github.com/1sakshm/MapAlign',
+  },
+  {
+    id: 'morseye',
+    name: 'MorsEye',
+    kind: 'Hands-free typing',
+    desc: 'Type by closing your eyes: the browser reads deliberate eye closures as Morse code and turns them into text, with per-user calibration and eye gestures for delete and pause. Rebuilt in 2026 around a study of how well a webcam can tell a deliberate closure from an ordinary blink. Built for people who cannot use a keyboard or their voice, though not yet tested with them.',
+    tech: ['TypeScript', 'MediaPipe FaceLandmarker', 'Computer vision'],
+    live: 'https://morseye.pages.dev',
+    code: 'https://github.com/1sakshm/MorsEye',
+  },
+  {
     id: 'utopia',
     name: 'Project Utopia',
     kind: 'Assistive learning platform',
@@ -37,15 +63,6 @@ export const PROJECTS: Project[] = [
     tech: ['TypeScript', 'React', 'Three.js', 'PixiJS', 'Unity (C#)', 'Firebase'],
     live: 'https://project-utopia-zeta.vercel.app',
     code: 'https://github.com/1sakshm/project-utopia',
-  },
-  {
-    id: 'morseye',
-    name: 'MorsEye',
-    kind: 'Hands-free communication',
-    desc: 'Translates eye blinks into Morse code and then text, in real time, in the browser. Built for people who cannot use a keyboard or their voice.',
-    tech: ['JavaScript', 'MediaPipe FaceMesh', 'Computer vision'],
-    live: 'https://mors-eye.vercel.app',
-    code: 'https://github.com/1sakshm/MorsEye',
   },
   {
     id: 'graphsentinel',
@@ -93,11 +110,15 @@ export const MORE_PROJECTS = [
 
 // Fallback only: the Open source section loads this list live from GitHub (components/OpenSource.tsx).
 export const OPEN_SOURCE = [
+  { repo: 'kornia/kornia', title: 'Run the essential-matrix decompositions outside autocast', status: 'merged', url: 'https://github.com/kornia/kornia/pull/6147' },
+  { repo: 'kornia/kornia', title: 'Keep the channel count with padding_mode="fill"', status: 'merged', url: 'https://github.com/kornia/kornia/pull/6023' },
+  { repo: 'kornia/kornia', title: 'Sum histogram_matching counts in int64, not the input dtype', status: 'merged', url: 'https://github.com/kornia/kornia/pull/5878' },
+  { repo: 'kornia/kornia', title: 'Raise in RandomCrop for a size larger than the input without pad_if_needed', status: 'merged', url: 'https://github.com/kornia/kornia/pull/6303' },
   { repo: 'sagemath/sage', title: 'Fix default inline contour labels', status: 'merged', url: 'https://github.com/sagemath/sage/pull/42735' },
   { repo: 'cBioPortal/cbioportal', title: 'Docs: fix Java download grammar', status: 'merged', url: 'https://github.com/cBioPortal/cbioportal/pull/12337' },
   { repo: 'sagemath/sage', title: 'Handle epsilon transitions in language enumeration', status: 'in review', url: 'https://github.com/sagemath/sage/pull/42885' },
   { repo: 'cBioPortal/cbioportal', title: 'Fix encoded proxy paths with a context path', status: 'in review', url: 'https://github.com/cBioPortal/cbioportal/pull/12352' },
-  { repo: 'kestra-io/kestra', title: 'Cover namespace tab routes with tests', status: 'in review', url: 'https://github.com/kestra-io/kestra/pull/20230' },
+  { repo: 'kestra-io/kestra', title: 'Cover namespace tab routes with tests', status: 'merged', url: 'https://github.com/kestra-io/kestra/pull/20230' },
   { repo: 'krkn-chaos/krkn', title: 'Avoid logging skipped plugins as started', status: 'in review', url: 'https://github.com/krkn-chaos/krkn/pull/1596' },
 ];
 
@@ -113,13 +134,12 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: 'Software development intern',
+    role: 'Student developer',
     org: 'Google Developers',
     place: 'Bengaluru, remote',
     when: 'Aug 2023 – Oct 2023',
     points: [
-      'Built and shipped 2 production-grade Android apps in Kotlin and Jetpack, from architecture to release builds.',
-      'Cut UI latency by 40% with Coroutines and LiveData.',
+      'Built and released 2 Android apps in Kotlin with Jetpack, Coroutines and LiveData, from architecture to release builds.',
     ],
   },
   {
@@ -128,24 +148,45 @@ export const EXPERIENCE = [
     place: 'Mumbai, remote',
     when: 'May 2022 – Jul 2022',
     points: [
-      'Built a salary-prediction regression model with 94% accuracy across 9,000+ records.',
-      'Designed a bias-mitigation pipeline that reduced observable gender bias by more than 95%.',
+      'Built a salary-prediction regression model with scikit-learn on 9,000+ records.',
+      'Examined gender bias in its predictions by removing gender and the features that act as proxies for it.',
     ],
   },
 ];
 
 export const EDUCATION = {
   school: 'Birla Institute of Technology and Science, Pilani',
-  degree: 'Bachelor of Science, Computer Science',
+  degree: 'B.Sc. Computer Science (online degree programme), CGPA 8.38 / 10',
   when: 'Jul 2025 – Jul 2029',
 };
 
 export const PUBLICATIONS = [
   {
+    title: 'How Many Labels Does Eye-Contact Detection Need? Geometry, Foundation Models and Gaze Estimators on Held-Out People',
+    venue: 'Under review, Transactions on Machine Learning Research (TMLR)',
+    when: 'Oct 2026',
+    desc: 'The FewGaze paper: geometry features against foundation models and gaze estimators, from zero labels to all of them, on people never seen in training.',
+    url: 'https://github.com/1sakshm/fewgaze',
+  },
+  {
+    title: 'Georeferencing a 1926 Survey of India Sheet: Learned Matching, Classical Matching and Manual Control Points Compared on Held-Out Ground Truth',
+    venue: 'Under review, Cartography and Geographic Information Science',
+    when: 'Oct 2026',
+    desc: 'The MapAlign paper. Code and data are archived on Zenodo.',
+    url: 'https://github.com/1sakshm/MapAlign',
+  },
+  {
+    title: 'Deliberate or Spontaneous? A Duration Reject Window for Webcam Blink Typing',
+    venue: 'Technical report, 6 pages',
+    when: 'Oct 2026',
+    desc: 'The MorsEye study: on 408 natural blinks in public videos, a 200 ms reject window cut false triggers from 10.5 to 4.1 per minute with a blendshape detector.',
+    url: 'https://morseye.pages.dev/paper/morseye.pdf',
+  },
+  {
     title: 'Proof of Aperiodicity of the Hat Tile using the Golden Ratio',
-    venue: 'Research paper, arXiv',
-    when: 'Aug 2023',
-    desc: 'Shows that the Hat monotile cannot tile the plane periodically, using a construction driven by the golden ratio.',
+    venue: 'Preprint, arXiv [math.GM]',
+    when: 'Mar 2024',
+    desc: 'An exploratory note on why the Hat monotile cannot tile the plane periodically, built around the golden ratio. Aperiodicity itself was proved by Smith et al. (2023).',
     url: 'https://arxiv.org/abs/2403.09640',
   },
   {
@@ -157,7 +198,7 @@ export const PUBLICATIONS = [
   },
   {
     title: 'Unraveling the Impact of Color Selection on Data Visualization Accessibility',
-    venue: 'Research paper',
+    venue: 'Preprint, not peer-reviewed',
     when: 'Oct 2023',
     desc: 'Tests 45+ colour palettes against the 3 common forms of colour vision deficiency to find which charts stay readable.',
     url: 'https://research-archive.org/index.php/rars/preprint/view/610/980',
