@@ -11,18 +11,13 @@ const PARTS = {
       b.ev(
         `const s=[...document.querySelectorAll('[data-pg]')].filter(e=>e.getClientRects().length).map(e=>e.dataset.pg).join(); return [location.pathname, s || 'home', document.title.split(' – ')[0], document.querySelector('.hm_nv [aria-current]')?.textContent, document.activeElement.tagName].join(' ')`,
       );
+    // going from room to room is two zooms with a short gap, so wait until nothing has moved for a while
     const calm = async () => {
-      await sleep(200);
-      for (
-        let i = 0;
-        i < 60 &&
-        (await b.ev(
-          `return document.querySelector('.hm_root').getAnimations({subtree:true}).some(a=>!(a instanceof CSSAnimation||a instanceof CSSTransition))`,
-        ));
-        i++
-      )
+      const moving = `return document.querySelector('.hm_root').getAnimations({subtree:true}).some(a=>!(a instanceof CSSAnimation||a instanceof CSSTransition))`;
+      for (let quiet = 0, i = 0; quiet < 6 && i < 150; i++) {
         await sleep(100);
-      await sleep(150);
+        quiet = (await b.ev(moving)) ? 0 : quiet + 1;
+      }
     };
     const link = async (s) => {
       const [x, y] = await b.ev(

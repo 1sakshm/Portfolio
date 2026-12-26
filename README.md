@@ -11,14 +11,9 @@ It is a plain static site. Nothing runs on a server, nothing is loaded from othe
 
 Then open http://localhost:4321. It builds again whenever a file changes; reload the page to see it.
 
-## Add the email address and the resume
+## Email address and resume
 
-Open `src/site.mjs`:
-
-    email: 'you@example.com',
-    resume: '/saksham-sharma-resume.pdf',
-
-Put the PDF into `public/`. The two empty pigeonholes in the Contact room then get a letter and a link. The address becomes public, so use one that may be.
+Both are set in `src/site.mjs`. For a new resume, replace `public/Saksham-Sharma-Resume.pdf`.
 
 ## Change something
 

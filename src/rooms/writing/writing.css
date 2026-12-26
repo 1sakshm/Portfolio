@@ -60,10 +60,13 @@
   border-bottom: 24px solid var(--la9693f);
   box-shadow: inset 0 -4px 0 0 var(--l0e090c);
 }
+/* four books and three: each half gets the width of its books */
 .wr_row:first-child {
+  flex-grow: 4.45;
   padding-right: 0;
 }
 .wr_row + .wr_row {
+  flex-grow: 3.05;
   padding-left: 10px;
 }
 .wr_sp {
@@ -113,10 +116,6 @@
   font-family: 'Jersey 10', Gabarito, sans-serif;
   font-size: 25px;
   line-height: 1;
-}
-.wr_idea {
-  border: 4px dashed var(--lf6d8a4);
-  padding: 14px 0 8px;
 }
 .wr_sp:focus-visible {
   outline: 4px solid var(--lffe08a);
@@ -269,53 +268,6 @@
 .wr_v6 .wr_h {
   color: var(--t6a3560);
 }
-.wr_g7 {
-  flex: 1 1 0;
-}
-.wr_c7 {
-  height: 86%;
-  background: var(--b53301d);
-  color: var(--tfbe6c2);
-}
-.wr_v7 {
-  background: var(--bc99a5c);
-}
-.wr_v7 .wr_h {
-  color: var(--t7a4413);
-}
-.wr_g8 {
-  flex: 0.95 1 0;
-}
-.wr_c8 {
-  height: 80%;
-  background: var(--b53301d);
-  color: var(--tfbe6c2);
-}
-.wr_v8 {
-  background: var(--bc99a5c);
-}
-.wr_v8 .wr_h {
-  color: var(--t7a4413);
-}
-.wr_g9 {
-  flex: 1 1 0;
-}
-.wr_c9 {
-  height: 90%;
-  background: var(--b53301d);
-  color: var(--tfbe6c2);
-}
-.wr_v9 {
-  background: var(--bc99a5c);
-}
-.wr_v9 .wr_h {
-  color: var(--t7a4413);
-}
-.wr_key {
-  max-width: 1240px;
-  margin: 44px auto 0;
-  font-size: 18px;
-}
 .wr_sr {
   position: absolute;
   width: 1px;
@@ -327,7 +279,7 @@
 }
 .wr_spread {
   max-width: 1180px;
-  margin: 28px auto 0;
+  margin: 44px auto 0;
   perspective: 2200px;
   scroll-margin-top: 72px;
 }
@@ -352,12 +304,24 @@
 .wr_l {
   transform-origin: right center;
   animation: wr_left 0.46s ease-out;
-  background-image: linear-gradient(to left, var(--bcfc8bb) 0 4px, var(--be2dcd1) 4px 12px, var(--bf1ede5) 12px 24px, transparent 24px);
+  background-image: linear-gradient(
+    to left,
+    var(--bcfc8bb) 0 4px,
+    var(--be2dcd1) 4px 12px,
+    var(--bf1ede5) 12px 24px,
+    transparent 24px
+  );
 }
 .wr_r {
   transform-origin: left center;
   animation: wr_right 0.46s ease-out;
-  background-image: linear-gradient(to right, var(--bcfc8bb) 0 4px, var(--be2dcd1) 4px 12px, var(--bf1ede5) 12px 24px, transparent 24px);
+  background-image: linear-gradient(
+    to right,
+    var(--bcfc8bb) 0 4px,
+    var(--be2dcd1) 4px 12px,
+    var(--bf1ede5) 12px 24px,
+    transparent 24px
+  );
 }
 @keyframes wr_left {
   from {
@@ -425,16 +389,6 @@
   font-size: 23px;
   line-height: 1.55;
 }
-.wr_pts {
-  margin: 0 0 30px;
-  padding: 0 0 0 22px;
-  max-width: 46ch;
-  font-size: 20px;
-  line-height: 1.55;
-}
-.wr_pts li {
-  margin: 0 0 14px;
-}
 .wr_list {
   list-style: none;
   margin: 0 0 22px;
@@ -465,24 +419,6 @@
 .wr_item:focus-visible {
   outline: 3px solid var(--la3211c);
   outline-offset: 3px;
-}
-.wr_blank {
-  box-sizing: border-box;
-  min-height: 300px;
-  margin: 0 0 30px;
-  padding: 26px;
-  border: 4px dashed var(--la9693f);
-  background: repeating-linear-gradient(to bottom, transparent 0 40px, var(--be4ddd0) 40px 44px);
-  display: flex;
-  align-items: flex-start;
-}
-.wr_blank p {
-  margin: 0;
-  padding: 8px 14px;
-  background: var(--bffe08a);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.35;
 }
 .wr_turn {
   max-width: 1180px;
@@ -580,9 +516,6 @@
   .wr_bk {
     padding: 14px 0 10px;
   }
-  .wr_idea {
-    padding: 10px 0 6px;
-  }
   .wr_open {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -596,14 +529,6 @@
   }
   .wr_p {
     font-size: 19px;
-    margin-bottom: 22px;
-  }
-  .wr_pts {
-    font-size: 19px;
-  }
-  .wr_blank {
-    min-height: 176px;
-    padding: 20px;
     margin-bottom: 22px;
   }
   .wr_plate {
@@ -779,8 +704,8 @@
 .wr_rm {
   position: absolute;
   inset: 0;
-  background: url(/pictures/wr-room.webp) 0 calc(var(--wr_u) * var(--wr_n) * -216) / calc(var(--wr_u) * 400) calc(var(--wr_u) * 864)
-    no-repeat;
+  background: url(/pictures/wr-room.webp) 0 calc(var(--wr_u) * var(--wr_n) * -216) / calc(var(--wr_u) * 400)
+    calc(var(--wr_u) * 864) no-repeat;
   image-rendering: pixelated;
 }
 .wr_desk {
@@ -791,8 +716,8 @@
   right: 0;
   top: calc(var(--wr_u) * 156);
   bottom: 0;
-  background: url(/pictures/wr-room.webp) 0 calc(var(--wr_u) * (var(--wr_n) * -216 - 156)) / calc(var(--wr_u) * 400) calc(var(--wr_u) * 864)
-    no-repeat;
+  background: url(/pictures/wr-room.webp) 0 calc(var(--wr_u) * (var(--wr_n) * -216 - 156)) / calc(var(--wr_u) * 400)
+    calc(var(--wr_u) * 864) no-repeat;
   image-rendering: pixelated;
 }
 .wr_zoom .wr_desk {

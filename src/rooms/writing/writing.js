@@ -10,9 +10,6 @@ export function vals(r) {
       'Truepix: a lossless image codec for archives',
       'Proof of Aperiodicity of the Hat Tile Using the Golden Ratio',
       'Unraveling the Impact of Color Selection on Data Visualization Accessibility',
-      'Why I test on people the model has never met',
-      'What a failed match on an old map taught me',
-      'Writing the answer down before running the test',
     ],
     wr_n = wr_names.length,
     wr_i = this.state.wr_i;
@@ -24,7 +21,10 @@ export function vals(r) {
     requestAnimationFrame(() => {
       const top = box.getBoundingClientRect().top;
       if (top < 0 || top > window.innerHeight * 0.55)
-        box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        box.scrollIntoView({
+          block: 'start',
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
     });
   };
   for (let k = 0; k < wr_n; k++) {
@@ -68,9 +68,11 @@ export const kit = (stage, page, toys, calm, self) => {
     sq = $('.wr_sq'),
     long = $('.wr_long'),
     bigIm = B.big.querySelector('.wr_im');
-  const lit = [self.el && self.el.querySelector('[data-hd]'), page.querySelector('.hm_back'), page.querySelector('.wr_over')].filter(
-      Boolean,
-    ),
+  const lit = [
+      self.el && self.el.querySelector('[data-hd]'),
+      page.querySelector('.hm_back'),
+      page.querySelector('.wr_over'),
+    ].filter(Boolean),
     small = matchMedia('(max-width: 999px)');
   // timers belong to a named job; starting a job again, or ending it, drops everything it still had planned
   const jobs = new Map(),

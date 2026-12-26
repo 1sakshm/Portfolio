@@ -451,7 +451,7 @@
     <div class="hm_ov" data-late="">
       <div class="wr_over">
         <h1 class="wr_h1">Writing</h1>
-        <p class="wr_in">My book, six papers and reports, and three ideas for notes. Take one off the shelf and it opens below.</p>
+        <p class="wr_in">My book, and six papers and reports. Take one off the shelf and it opens below.</p>
         <p class="wr_in wr_hint">Try the lamp. Then the books.</p>
       </div>
     </div>
@@ -460,7 +460,7 @@
     <div class="wr_room">
       <div class="wr_below">
         <h1 class="wr_h1">Writing</h1>
-        <p class="wr_in">My book, six papers and reports, and three ideas for notes. Take one off the shelf and it opens below.</p>
+        <p class="wr_in">My book, and six papers and reports. Take one off the shelf and it opens below.</p>
         <p class="wr_in wr_hint">Try the lamp. Then the books.</p>
       </div>
       <div class="wr_case" role="group" aria-label="The shelf">
@@ -499,7 +499,10 @@
             <span class="wr_out" style="transform: {{wr_t3}}"
               ><span class="wr_bk wr_c3"><span class="wr_name">MorsEye</span><span class="wr_yr">2026</span></span></span
             ></button
-          ><button
+          >
+        </div>
+        <div class="wr_row">
+          <button
             type="button"
             class="wr_sp wr_g4"
             onClick="{{wr_go4}}"
@@ -509,10 +512,7 @@
             <span class="wr_out" style="transform: {{wr_t4}}"
               ><span class="wr_bk wr_c4"><span class="wr_name">Truepix</span><span class="wr_yr">2026</span></span></span
             >
-          </button>
-        </div>
-        <div class="wr_row">
-          <button
+          </button><button
             type="button"
             class="wr_sp wr_g5"
             onClick="{{wr_go5}}"
@@ -532,42 +532,9 @@
             <span class="wr_out" style="transform: {{wr_t6}}"
               ><span class="wr_bk wr_c6"><span class="wr_name">Readable chart colours</span><span class="wr_yr">2023</span></span></span
             ></button
-          ><button
-            type="button"
-            class="wr_sp wr_g7"
-            onClick="{{wr_go7}}"
-            aria-pressed="{{wr_p7}}"
-            aria-label="Idea for a note: Why I test on people the model has never met"
           >
-            <span class="wr_out" style="transform: {{wr_t7}}"
-              ><span class="wr_bk wr_c7 wr_idea"
-                ><span class="wr_name">People it never met</span><span class="wr_yr">Idea</span></span
-              ></span
-            ></button
-          ><button
-            type="button"
-            class="wr_sp wr_g8"
-            onClick="{{wr_go8}}"
-            aria-pressed="{{wr_p8}}"
-            aria-label="Idea for a note: What a failed match on an old map taught me"
-          >
-            <span class="wr_out" style="transform: {{wr_t8}}"
-              ><span class="wr_bk wr_c8 wr_idea"><span class="wr_name">A failed match</span><span class="wr_yr">Idea</span></span></span
-            ></button
-          ><button
-            type="button"
-            class="wr_sp wr_g9"
-            onClick="{{wr_go9}}"
-            aria-pressed="{{wr_p9}}"
-            aria-label="Idea for a note: Writing the answer down before running the test"
-          >
-            <span class="wr_out" style="transform: {{wr_t9}}"
-              ><span class="wr_bk wr_c9 wr_idea"><span class="wr_name">Answer first</span><span class="wr_yr">Idea</span></span></span
-            >
-          </button>
         </div>
       </div>
-      <p class="wr_key">The dashed spines are ideas for notes. None of them has been written.</p>
       <p class="wr_sr" role="status">Open now: {{wr_now}}</p>
       <div class="wr_spread">
         <article class="wr_open wr_v0" style="display: {{wr_d0}}">
@@ -603,12 +570,6 @@
                   Unraveling the Impact of Color Selection on Data Visualization Accessibility
                 </button>
               </li>
-            </ul>
-            <h3 class="wr_h">Ideas for notes, not written yet</h3>
-            <ul class="wr_list">
-              <li><button type="button" class="wr_item" onClick="{{wr_go7}}">Why I test on people the model has never met</button></li>
-              <li><button type="button" class="wr_item" onClick="{{wr_go8}}">What a failed match on an old map taught me</button></li>
-              <li><button type="button" class="wr_item" onClick="{{wr_go9}}">Writing the answer down before running the test</button></li>
             </ul>
           </div>
         </article>
@@ -781,67 +742,6 @@
             <p class="wr_p">Which charts stay readable when you are colour blind?</p>
             <h3 class="wr_h">What I did</h3>
             <p class="wr_p">I tested more than 45 colour palettes against three forms of colour blindness.</p>
-          </div>
-        </article>
-        <article class="wr_open wr_v7" style="display: {{wr_d7}}">
-          <div class="wr_pg wr_l">
-            <div class="wr_blank"><p>Suggestion only, not written yet</p></div>
-            <h2 class="wr_t">Why I test on people the model has never met</h2>
-          </div>
-          <div class="wr_pg wr_r">
-            <h3 class="wr_h">What it could cover</h3>
-            <ul class="wr_pts">
-              <li>The question it would answer: does a model work on a new person, or only on the faces it learned from?</li>
-              <li>
-                Eye contact: five labelled photos of each kind did little better than a coin toss on new people. A hundred clearly did.
-              </li>
-              <li>Blinks: the drop from 10.5 to 4.1 false triggers a minute was measured on other people’s blinks.</li>
-            </ul>
-            <h3 class="wr_h">Where the facts come from</h3>
-            <ul class="wr_list">
-              <li><button type="button" class="wr_item" onClick="{{wr_go1}}">How Many Labels Does Eye-Contact Detection Need?</button></li>
-              <li><button type="button" class="wr_item" onClick="{{wr_go3}}">MorsEye: typing Morse code with your eyelids</button></li>
-            </ul>
-          </div>
-        </article>
-        <article class="wr_open wr_v8" style="display: {{wr_d8}}">
-          <div class="wr_pg wr_l">
-            <div class="wr_blank"><p>Suggestion only, not written yet</p></div>
-            <h2 class="wr_t">What a failed match on an old map taught me</h2>
-          </div>
-          <div class="wr_pg wr_r">
-            <h3 class="wr_h">What it could cover</h3>
-            <ul class="wr_pts">
-              <li>The classical method that failed on the 1926 sheet, and the learned one that worked.</li>
-              <li>
-                The blind test: my own picks were 142.4 m off at a typical point and the computer’s were 50.8 m off. The computer was closer
-                on 11 of the 12 points.
-              </li>
-              <li>What one sheet and 12 points can’t tell you.</li>
-            </ul>
-            <h3 class="wr_h">Where the facts come from</h3>
-            <ul class="wr_list">
-              <li><button type="button" class="wr_item" onClick="{{wr_go2}}">Georeferencing a 1926 Survey of India Sheet</button></li>
-            </ul>
-          </div>
-        </article>
-        <article class="wr_open wr_v9" style="display: {{wr_d9}}">
-          <div class="wr_pg wr_l">
-            <div class="wr_blank"><p>Suggestion only, not written yet</p></div>
-            <h2 class="wr_t">Writing the answer down before running the test</h2>
-          </div>
-          <div class="wr_pg wr_r">
-            <h3 class="wr_h">What it could cover</h3>
-            <ul class="wr_pts">
-              <li>Truepix: 24 photos stayed out of sight until the code was frozen.</li>
-              <li>The 1926 map: the main comparison was fixed before it was run, and scored on 12 points kept aside.</li>
-              <li>What this rules out: choosing the photos, or the points, after seeing which ones look good.</li>
-            </ul>
-            <h3 class="wr_h">Where the facts come from</h3>
-            <ul class="wr_list">
-              <li><button type="button" class="wr_item" onClick="{{wr_go4}}">Truepix: a lossless image codec for archives</button></li>
-              <li><button type="button" class="wr_item" onClick="{{wr_go2}}">Georeferencing a 1926 Survey of India Sheet</button></li>
-            </ul>
           </div>
         </article>
       </div>

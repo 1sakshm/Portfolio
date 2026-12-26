@@ -71,3 +71,10 @@ test('markup is filled in and noted for the scripts', () => {
   assert.equal(compile('<p>under {{w}} wide</p>', v), '<p>under <span data-b="#={{w}}">3px</span> wide</p>');
   assert.throws(() => compile('<p>{{gone}}</p>', v), /gone/);
 });
+test('Contact has the email and the resume, Writing has no unwritten notes', () => {
+  assert.match(html.contact, /href="mailto:[^"@]+@[^"]+"/);
+  assert.match(html.contact, /href="\/[^"]+\.pdf"/);
+  assert.doesNotMatch(html.contact, /till to be added/);
+  assert.doesNotMatch(html.writing, /not written|Idea/);
+  assert.equal(html.writing.match(/class="wr_open/g).length, 7);
+});

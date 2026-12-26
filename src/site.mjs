@@ -2,9 +2,9 @@
 export const site = {
   url: 'https://saksharma.tech',
   name: 'Saksham Sharma',
-  // Both are still to be added. While they are empty, their pigeonholes in the Contact room say so.
-  email: '',
-  resume: '', // a file in public/, for example '/saksham-sharma-resume.pdf'
+  // While one of these is empty, its pigeonhole in the Contact room says that it is still to be added.
+  email: 'sakshamcancode@gmail.com',
+  resume: '/Saksham-Sharma-Resume.pdf', // a file in public/
   github: 'https://github.com/1sakshm',
   linkedin: 'https://linkedin.com/in/sakshm',
 };
@@ -33,7 +33,7 @@ export const pages = {
   },
   writing: {
     title: 'Writing – Saksham Sharma',
-    about: 'My 2023 book, From Pixels to Polygons, my papers, and ideas for the first notes.',
+    about: 'My 2023 book, From Pixels to Polygons, and six papers and reports, each opening like a book.',
   },
   contact: { title: 'Contact – Saksham Sharma', about: 'Leave a letter. I read all of them.' },
 };
