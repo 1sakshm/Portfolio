@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="{csp}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>No room here – Saksham Sharma</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="stylesheet" href="{css}" />
+    <style>
+      .no {
+        --u: 2px;
+        position: relative;
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: clamp(56px, 16vh, 160px) 24px 300px;
+        background: linear-gradient(#a9d3e6, #dcebe6);
+        color: #23130f;
+        font:
+          500 20px/1.5 Gabarito,
+          'Trebuchet MS',
+          sans-serif;
+        text-align: center;
+      }
+      .no h1 {
+        margin: 0;
+        font-size: clamp(40px, 7vw, 72px);
+        font-weight: 800;
+        line-height: 1.05;
+        text-wrap: balance;
+      }
+      .no p {
+        margin: 14px auto 0;
+        max-width: 460px;
+        text-wrap: balance;
+      }
+      .no a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #8a1f12;
+        font-weight: 600;
+        text-underline-offset: 4px;
+      }
+      .no i {
+        position: absolute;
+        left: 0;
+        right: 0;
+        image-rendering: pixelated;
+      }
+      .no .soil {
+        bottom: 0;
+        height: calc(110 * var(--u));
+        background: url(/pictures/life-soil.webp) 50% 0 / calc(480 * var(--u)) calc(130 * var(--u)) repeat-x;
+      }
+      .no .grass {
+        bottom: calc(110 * var(--u) - 6px);
+        height: calc(19 * var(--u));
+        background: url(/pictures/life-grass.webp) 50% 0 / calc(480 * var(--u)) calc(76 * var(--u)) repeat-x;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="no">
+      <h1>There is no room here</h1>
+      <p>The address may be mistyped, or the page has moved.</p>
+      <p><a href="/">Back to the building</a></p>
+      <i class="grass"></i><i class="soil"></i>
+    </main>
+  </body>
+</html>

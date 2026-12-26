@@ -1,0 +1,475 @@
+<div
+  class="hm_home"
+  data-home=""
+  style="display: {{hm_hd}}; position: {{hm_hp}}; top: {{hm_ht}}; left: 0; right: 0; width: {{hm_hw}}; z-index: 1"
+>
+  <div class="hm_up">
+    <div class="hm_sky">
+      <div class="sk_sky {{sk_c}}">
+        <i class="sk_ph sk_ph_day {{nt_l_day}}" onAnimationEnd="{{nt_done}}"></i
+        ><i class="sk_ph sk_ph_morning {{nt_l_morning}}" onAnimationEnd="{{nt_done}}"></i
+        ><i class="sk_ph sk_ph_evening {{nt_l_evening}}" onAnimationEnd="{{nt_done}}"></i
+        ><i class="sk_ph sk_ph_night {{nt_l_night}}" onAnimationEnd="{{nt_done}}"><i class="sk_st"></i><i class="sk_st sk_st2"></i></i>
+        {boot}
+        <button
+          type="button"
+          class="sk_b sk_orb sk_sun"
+          aria-label="The sun. Move the time on"
+          disabled="{{nt_dark}}"
+          onClick="{{nt_next}}"
+        >
+          <img class="sk_i sk_s1" src="/pictures/nt-sun.webp" alt="" style="width: calc(64 * var(--u)); height: calc(64 * var(--u))" /><img
+            class="sk_i sk_s2"
+            src="/pictures/nt-sunlow.webp"
+            alt=""
+            style="width: calc(64 * var(--u)); height: calc(64 * var(--u))"
+          />
+        </button>
+        <button
+          type="button"
+          class="sk_b sk_orb sk_moon"
+          aria-label="The moon. Move the time on"
+          disabled="{{nt_light}}"
+          onClick="{{nt_next}}"
+        >
+          <img class="sk_i" src="/pictures/nt-moon.webp" alt="" style="width: calc(64 * var(--u)); height: calc(64 * var(--u))" />
+        </button>
+        <div class="sk_cl sk_c1">
+          <img class="sk_i" src="/pictures/life-c1.webp" alt="" style="width: calc(150 * var(--u)); height: calc(46 * var(--u))" />
+        </div>
+        <div class="sk_cl sk_c2">
+          <img class="sk_i" src="/pictures/life-c2.webp" alt="" style="width: calc(104 * var(--u)); height: calc(34 * var(--u))" />
+        </div>
+        <div class="sk_cl sk_c3">
+          <img class="sk_i" src="/pictures/life-c3.webp" alt="" style="width: calc(78 * var(--u)); height: calc(24 * var(--u))" />
+        </div>
+        <div class="sk_cl sk_c4">
+          <img class="sk_i" src="/pictures/life-c4.webp" alt="" style="width: calc(54 * var(--u)); height: calc(18 * var(--u))" />
+        </div>
+        <i class="sk_wait" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_wait}}; animation-duration: {{sk_wt}}"></i>
+        <div class="sk_fly sk_bird" aria-hidden="true" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_bird}}">
+          <div class="sk_bob">
+            <span class="sk_bd" style="left: 0px; top: 34px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: 0s" /></span></span
+            ><span class="sk_bd" style="left: 46px; top: 12px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.3s" /></span></span
+            ><span class="sk_bd" style="left: 52px; top: 58px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.55s" /></span></span
+            ><span class="sk_bd" style="left: 104px; top: 0px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.15s" /></span></span
+            ><span class="sk_bd" style="left: 118px; top: 44px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.42s" /></span
+            ></span>
+          </div>
+        </div>
+        <div class="sk_fly sk_bird" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_hat}}">
+          <div class="sk_bob">
+            <span class="sk_bd" style="left: 0px; top: 34px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: 0s" /></span></span
+            ><span class="sk_bd" style="left: 46px; top: 12px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.3s" /></span></span
+            ><span class="sk_bd" style="left: 52px; top: 58px"
+              ><span class="sk_w" style="width: calc(20 * var(--u)); height: calc(16 * var(--u))"
+                ><img
+                  class="sk_i sk_f4"
+                  src="/pictures/life-bird.webp"
+                  alt=""
+                  style="width: calc(80 * var(--u)); height: calc(16 * var(--u)); animation-delay: -0.55s" /></span></span
+            ><button type="button" class="sk_b sk_hb" aria-label="A green bird with an odd shape" onClick="{{sk_hit_hat}}">
+              <span class="sk_in {{sk_r_hat}}"
+                ><span class="sk_w" style="width: calc(38 * var(--u)); height: calc(34 * var(--u))"
+                  ><img
+                    class="sk_i sk_f4"
+                    src="/pictures/life-hatbird.webp"
+                    alt=""
+                    style="width: calc(152 * var(--u)); height: calc(34 * var(--u))" /></span
+              ></span>
+            </button>
+          </div>
+          <span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_hat}}"
+            >This bird is a hat tile. Copies of it fill any floor, and the pattern never repeats.</span
+          >
+        </div>
+        <div class="sk_fly sk_p1 {{sk_l_p1}}" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_p1}}">
+          <button
+            type="button"
+            class="sk_b"
+            aria-label="A small plane towing a banner that reads: pick a room"
+            disabled="{{sk_x_p1}}"
+            onClick="{{sk_hit_p1}}"
+          >
+            <span class="sk_in {{sk_r_p1}}"
+              ><span class="sk_w" style="width: calc(185 * var(--u)); height: calc(44 * var(--u))"
+                ><img
+                  class="sk_i sk_f4 sk_dim"
+                  src="/pictures/nt-banner.webp"
+                  alt=""
+                  style="width: calc(740 * var(--u)); height: calc(44 * var(--u))" /></span
+            ></span></button
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_p1}}">Any room. They all open.</span>
+        </div>
+        <div class="sk_fly sk_p2 {{sk_l_p2}}" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_p2}}">
+          <button type="button" class="sk_b" aria-label="A plane with blinking lights" disabled="{{sk_x_p2}}" onClick="{{sk_hit_p2}}">
+            <span class="sk_in {{sk_r_p2}}"
+              ><img
+                class="sk_i sk_dim"
+                src="/pictures/nt-jet.webp"
+                alt=""
+                style="width: calc(192 * var(--u)); height: calc(62 * var(--u))" /><img
+                class="sk_i sk_lit"
+                src="/pictures/nt-jetlit.webp"
+                alt=""
+                style="width: calc(192 * var(--u)); height: calc(62 * var(--u))" /><img
+                class="sk_i sk_hi"
+                src="/pictures/nt-jetmorse.webp"
+                alt=""
+                style="width: calc(192 * var(--u)); height: calc(62 * var(--u))"
+            /></span></button
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_p2}}"
+            >Watch the lights: four dots, then two. That is HI in Morse.</span
+          >
+        </div>
+        <div class="sk_fly sk_p3 {{sk_l_p3}}" onAnimationEnd="{{sk_next}}" style="display: {{sk_d_p3}}">
+          <button
+            type="button"
+            class="sk_b"
+            aria-label="A plane. Saksham is waving from one of the windows. Take a closer look"
+            disabled="{{sk_x_p3}}"
+            onClick="{{sk_hit_p3}}"
+          >
+            <span class="sk_in {{sk_r_p3}}"
+              ><img
+                class="sk_i sk_dim"
+                src="/pictures/nt-air.webp"
+                alt=""
+                style="width: calc(192 * var(--u)); height: calc(62 * var(--u))" /><img
+                class="sk_i sk_lit"
+                src="/pictures/nt-airlit.webp"
+                alt=""
+                style="width: calc(192 * var(--u)); height: calc(62 * var(--u))" /><span class="sk_me" data-me=""
+                ><span class="sk_w" style="width: calc(6 * var(--u)); height: calc(7 * var(--u))"
+                  ><img
+                    class="sk_i sk_wv"
+                    src="/pictures/nt-tiny.webp"
+                    alt=""
+                    style="width: calc(12 * var(--u)); height: calc(7 * var(--u))" /></span></span
+            ></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <section class="hm_sec sk_thru">
+      <div data-early="" class="hm_le">
+        <h1 class="sr" data-h1="">Saksham Sharma</h1>
+        <div class="hm_tx">
+          <p class="df" style="visibility: {{v_none}}">
+            I’m a computer science student at BITS Pilani. I build things that see, sort, fold and translate, then I test them until I know
+            where they break.
+          </p>
+          <p class="sw" aria-hidden="true" style="visibility: {{v_research}}">
+            Six papers and notes. In this one, a computer lined up a 1926 map with today’s and was 50.8 metres off at a typical point.
+          </p>
+          <p class="sw" aria-hidden="true" style="visibility: {{v_projects}}">
+            Things you can open and try, like this rabbit drawn with one closed thread.
+          </p>
+          <p class="sw" aria-hidden="true" style="visibility: {{v_experience}}">
+            Since November 2026 I’ve been an engineering intern at Vocobase, building voice agent infrastructure.
+          </p>
+          <p class="sw" aria-hidden="true" style="visibility: {{v_writing}}">
+            My 2023 book, From Pixels to Polygons, and ideas for the first notes.
+          </p>
+          <p class="sw" aria-hidden="true" style="visibility: {{v_contact}}">Leave a letter. I read all of them.</p>
+        </div>
+      </div>
+      <div class="hm_bc">
+        <div class="hm_bw">
+          <div data-bld="" style="position: relative">
+            <img
+              src="/pictures/calm.webp"
+              width="800"
+              height="874"
+              alt="A pixel-art brick building with Saksham Sharma’s name on the roof. Saksham is in each of its five rooms: pointing at a map, threading a wire rabbit, leaning on a desk beside a blackboard, reading, and handing over a letter"
+              class="hm_im"
+              style="display: block; position: relative; width: 100%"
+            /><img src="/pictures/nt-building.webp" width="800" height="874" alt="" class="hm_im hm_lights" style="width: 100%" />
+            <a
+              href="/research"
+              class="rm"
+              data-room="research"
+              onClick="{{hm_go_research}}"
+              onMouseEnter="{{on_research}}"
+              onMouseLeave="{{off}}"
+              onFocus="{{on_research}}"
+              onBlur="{{off}}"
+              style="position: absolute; left: 3.5%; top: 15.5606%; width: 45.5%; height: 28.146%; color: #fff3df"
+            >
+              <span
+                class="dm"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 87.805%; background: rgba(38, 18, 16, .6); opacity: {{o_research}}; transition: opacity .2s"
+              ></span
+              ><span class="nm" data-early="">Research</span
+              ><span class="sr"
+                >. Six papers and notes. In this one, a computer lined up a 1926 map with today’s and was 50.8 metres off at a typical
+                point.</span
+              >
+            </a>
+            <a
+              href="/projects"
+              class="rm"
+              data-room="projects"
+              onClick="{{hm_go_projects}}"
+              onMouseEnter="{{on_projects}}"
+              onMouseLeave="{{off}}"
+              onFocus="{{on_projects}}"
+              onBlur="{{off}}"
+              style="position: absolute; left: 51%; top: 15.5606%; width: 45.5%; height: 28.146%; color: #fff3df"
+            >
+              <span
+                class="dm"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 87.805%; background: rgba(38, 18, 16, .6); opacity: {{o_projects}}; transition: opacity .2s"
+              ></span
+              ><span class="nm" data-early="">Projects</span
+              ><span class="sr">. Things you can open and try, like this rabbit drawn with one closed thread.</span>
+            </a>
+            <a
+              href="/experience"
+              class="rm"
+              data-room="experience"
+              onClick="{{hm_go_experience}}"
+              onMouseEnter="{{on_experience}}"
+              onMouseLeave="{{off}}"
+              onFocus="{{on_experience}}"
+              onBlur="{{off}}"
+              style="position: absolute; left: 3.5%; top: 43.7071%; width: 45.5%; height: 28.146%; color: #fff3df"
+            >
+              <span
+                class="dm"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 87.805%; background: rgba(38, 18, 16, .6); opacity: {{o_experience}}; transition: opacity .2s"
+              ></span
+              ><span class="nm" data-early="">Experience</span
+              ><span class="sr"
+                >. Since November 2026 I’ve been an engineering intern at Vocobase, building voice agent infrastructure.</span
+              >
+            </a>
+            <a
+              href="/writing"
+              class="rm"
+              data-room="writing"
+              onClick="{{hm_go_writing}}"
+              onMouseEnter="{{on_writing}}"
+              onMouseLeave="{{off}}"
+              onFocus="{{on_writing}}"
+              onBlur="{{off}}"
+              style="position: absolute; left: 51%; top: 43.7071%; width: 45.5%; height: 28.146%; color: #fff3df"
+            >
+              <span
+                class="dm"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 87.805%; background: rgba(38, 18, 16, .6); opacity: {{o_writing}}; transition: opacity .2s"
+              ></span
+              ><span class="nm" data-early="">Writing</span
+              ><span class="sr">. My 2023 book, From Pixels to Polygons, and ideas for the first notes.</span>
+            </a>
+            <a
+              href="/contact"
+              class="rm"
+              data-room="contact"
+              onClick="{{hm_go_contact}}"
+              onMouseEnter="{{on_contact}}"
+              onMouseLeave="{{off}}"
+              onFocus="{{on_contact}}"
+              onBlur="{{off}}"
+              style="position: absolute; left: 3.5%; top: 71.8535%; width: 93%; height: 28.146%; color: #fff3df"
+            >
+              <span
+                class="dm"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 87.805%; background: rgba(38, 18, 16, .6); opacity: {{o_contact}}; transition: opacity .2s"
+              ></span
+              ><span class="nm" data-early="">Contact</span><span class="sr">. Leave a letter. I read all of them.</span>
+            </a>
+          </div>
+          <div class="hm_ft"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="hm_soil">
+    <div class="sk_soil {{sk_c}}">
+      <div class="sk_g">
+        <div class="sk_row sk_so">
+          <img class="sk_i" src="/pictures/life-soil.webp" alt="" style="width: calc(480 * var(--u)); height: calc(130 * var(--u))" /><img
+            class="sk_i"
+            src="/pictures/life-soil.webp"
+            alt=""
+            style="width: calc(480 * var(--u)); height: calc(130 * var(--u))"
+          /><img class="sk_i" src="/pictures/life-soil.webp" alt="" style="width: calc(480 * var(--u)); height: calc(130 * var(--u))" /><img
+            class="sk_i"
+            src="/pictures/life-soil.webp"
+            alt=""
+            style="width: calc(480 * var(--u)); height: calc(130 * var(--u))"
+          />
+        </div>
+        <div class="sk_gr">
+          <div class="sk_row sk_sw">
+            <img class="sk_i" src="/pictures/life-grass.webp" alt="" style="width: calc(480 * var(--u)); height: calc(76 * var(--u))" /><img
+              class="sk_i"
+              src="/pictures/life-grass.webp"
+              alt=""
+              style="width: calc(480 * var(--u)); height: calc(76 * var(--u))"
+            /><img
+              class="sk_i"
+              src="/pictures/life-grass.webp"
+              alt=""
+              style="width: calc(480 * var(--u)); height: calc(76 * var(--u))"
+            /><img class="sk_i" src="/pictures/life-grass.webp" alt="" style="width: calc(480 * var(--u)); height: calc(76 * var(--u))" />
+          </div>
+        </div>
+        <div class="sk_h sk_ha">
+          <img class="sk_i" src="/pictures/life-ba.webp" alt="" style="width: calc(68 * var(--u)); height: calc(58 * var(--u))" />
+          <div class="sk_box">
+            <div class="sk_an" onAnimationEnd="{{sk_turn}}" style="display: {{sk_d_mole}}; width: calc(34 * var(--u))">
+              <button type="button" class="sk_b" aria-label="A mole looking out of its burrow" onClick="{{sk_hit_mole}}">
+                <span class="sk_in {{sk_r_mole}}"
+                  ><span class="sk_w" style="width: calc(34 * var(--u)); height: calc(54 * var(--u))"
+                    ><img
+                      class="sk_i sk_look"
+                      src="/pictures/life-mole.webp"
+                      alt=""
+                      style="width: calc(170 * var(--u)); height: calc(54 * var(--u))" /></span
+                ></span>
+              </button>
+            </div>
+            <div class="sk_an" onAnimationEnd="{{sk_turn}}" style="display: {{sk_d_worm}}; width: calc(34 * var(--u))">
+              <button type="button" class="sk_b" aria-label="A worm looking out of the burrow" onClick="{{sk_hit_worm}}">
+                <span class="sk_in {{sk_r_worm}}"
+                  ><span class="sk_w" style="width: calc(34 * var(--u)); height: calc(54 * var(--u))"
+                    ><img
+                      class="sk_i sk_look"
+                      src="/pictures/life-worm.webp"
+                      alt=""
+                      style="width: calc(170 * var(--u)); height: calc(54 * var(--u))" /></span
+                ></span>
+              </button>
+            </div>
+          </div>
+          <span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_mole}}">So bright up here.</span
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_worm}}">I was only stretching.</span>
+        </div>
+        <div class="sk_h sk_hb2">
+          <img class="sk_i" src="/pictures/life-bb.webp" alt="" style="width: calc(86 * var(--u)); height: calc(58 * var(--u))" />
+          <div class="sk_box">
+            <div class="sk_an" onAnimationEnd="{{sk_turn}}" style="display: {{sk_d_rabbit}}; width: calc(52 * var(--u))">
+              <button type="button" class="sk_b" aria-label="A red rabbit made of thread" onClick="{{sk_hit_rabbit}}">
+                <span class="sk_in {{sk_r_rabbit}}"
+                  ><span class="sk_w" style="width: calc(52 * var(--u)); height: calc(54 * var(--u))"
+                    ><img
+                      class="sk_i sk_look"
+                      src="/pictures/life-rabbit.webp"
+                      alt=""
+                      style="width: calc(260 * var(--u)); height: calc(54 * var(--u))" /></span
+                ></span>
+              </button>
+            </div>
+            <div class="sk_an" onAnimationEnd="{{sk_turn}}" style="display: {{sk_d_hedgehog}}; width: calc(46 * var(--u))">
+              <button type="button" class="sk_b" aria-label="A hedgehog looking out of its burrow" onClick="{{sk_hit_hedgehog}}">
+                <span class="sk_in {{sk_r_hedgehog}}"
+                  ><span class="sk_w" style="width: calc(46 * var(--u)); height: calc(54 * var(--u))"
+                    ><img
+                      class="sk_i sk_look"
+                      src="/pictures/life-hedgehog.webp"
+                      alt=""
+                      style="width: calc(230 * var(--u)); height: calc(54 * var(--u))" /></span
+                ></span>
+              </button>
+            </div>
+          </div>
+          <span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_rabbit}}"
+            >192 edges, one closed thread.</span
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_hedgehog}}"
+            >Nobody here but a pine cone.</span
+          >
+        </div>
+        <div class="sk_find sk_map">
+          <button type="button" class="sk_b" aria-label="A rolled-up map in the soil" onClick="{{sk_hit_map}}">
+            <span class="sk_w" style="width: calc(64 * var(--u)); height: calc(44 * var(--u))"
+              ><img
+                class="sk_i {{sk_o_map}}"
+                src="/pictures/life-scroll.webp"
+                alt=""
+                style="width: calc(128 * var(--u)); height: calc(44 * var(--u))"
+            /></span></button
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_map}}"
+            >Mysore, 1926, by the Survey of India. A computer matched it to today’s map, 50.8 metres off at a typical point.</span
+          >
+        </div>
+        <div class="sk_find sk_fossil">
+          <button type="button" class="sk_b" aria-label="A fossil in the soil" onClick="{{sk_hit_fossil}}">
+            <span class="sk_w" style="width: calc(52 * var(--u)); height: calc(48 * var(--u))"
+              ><img
+                class="sk_i {{sk_o_fossil}}"
+                src="/pictures/life-fossil.webp"
+                alt=""
+                style="width: calc(104 * var(--u)); height: calc(48 * var(--u))"
+            /></span></button
+          ><span class="sk_say" aria-hidden="true" onAnimationEnd="{{sk_hush}}" style="display: {{sk_s_fossil}}"
+            >A hat tile. Copies of it fill any floor, and in 2023 it was proved that the pattern never repeats.</span
+          >
+        </div>
+        <i class="sk_wait" onAnimationEnd="{{sk_turn}}" style="display: {{sk_d_gwait}}; animation-duration: {{sk_gwt}}"></i>
+      </div>
+      <span class="sk_sr" role="status">{{sk_msg}}</span
+      ><button type="button" class="sk_pp" aria-label="{{sk_pn}}" onClick="{{sk_toggle}}">{{sk_pl}}</button>
+    </div>
+    <details class="hm_cd" data-early="">
+      <summary>Credits</summary>
+      <p>
+        1926 map: Survey of India, <a href="https://doi.org/10.5281/zenodo.8388121">scan on Zenodo</a> (CC BY 4.0). Rabbit:
+        <a href="https://github.com/dnaforge/dnaforge">DNAforge</a>. Hat tile: Smith, Myers, Kaplan and Goodman-Strauss, 2023.
+      </p>
+    </details>
+  </div>
+</div>
+<div class="sk_pk" data-pk="" style="display: {{sk_pd}}" onClick="{{sk_back}}" aria-hidden="true">
+  <i class="sk_pb"></i>
+  <div class="sk_pw">
+    <i class="sk_hull"></i><i class="sk_hull sk_hulln"></i
+    ><span class="sk_pg"
+      ><img src="/pictures/nt-me.webp" alt="" class="sk_i {{sk_pm}}" style="width: calc(336 * var(--p)); height: calc(98 * var(--p))"
+    /></span>
+  </div>
+  <span class="sk_hey {{sk_ph}}">Hi!</span>
+</div>

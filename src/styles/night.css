@@ -1,0 +1,155 @@
+.hm_night {
+  background: #101432 !important;
+}
+.hm_night:not(.hm_in) .hm_nv a[aria-current] {
+  text-decoration-color: #ff8f6e;
+}
+.hm_night .hm_tx {
+  color: #fff3df;
+}
+:is(.hm_tx, .hm_nv a, .hm_hd) {
+  transition:
+    color 0.45s linear 0.55s,
+    text-shadow 0.45s linear 0.55s;
+}
+.hm_night:not(.hm_in) :is(.hm_tx, .hm_nv a) {
+  text-shadow:
+    0 0 3px #131838,
+    0 0 3px #131838,
+    0 0 5px #131838,
+    0 0 7px #131838,
+    0 0 7px #131838;
+}
+.hm_night .rm:focus-visible {
+  outline-color: #ffd66b !important;
+}
+.hm_night .nm {
+  text-shadow: none;
+}
+.hm_lights {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 1.6s linear;
+  pointer-events: none !important;
+}
+.hm_night .hm_lights {
+  opacity: 1;
+}
+.hm_ft {
+  transition: background-color 1.6s linear;
+}
+.hm_night .hm_ft {
+  background: #3a1a25 !important;
+}
+.nm {
+  transition: background-color 1.6s linear;
+}
+@container (max-width:439px) {
+  .hm_night .nm {
+    background: #452028;
+  }
+}
+.hm_sw {
+  --n: 4px;
+}
+@media (max-width: 999px) {
+  .hm_sw {
+    --n: 2px;
+  }
+}
+.hm_ws {
+  position: absolute;
+  z-index: 2;
+  left: -3000px;
+  right: -3000px;
+  top: -2000px;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s linear;
+}
+.hm_night .hm_ws {
+  opacity: 1;
+}
+.hm_ws::before,
+.hm_ws::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --a: calc(2000px + 156 * var(--n));
+  --z: calc(2000px + 214 * var(--n));
+}
+.hm_ws::before {
+  background: radial-gradient(
+    ellipse calc(270 * var(--n)) calc(190 * var(--n)) at calc(3000px + var(--x) * var(--n)) calc(2000px + var(--y) * var(--n)),
+    rgba(255, 206, 112, 0.2),
+    rgba(255, 190, 96, 0.14) 34%,
+    rgba(150, 84, 30, 0.2) 70%,
+    rgba(92, 44, 12, 0.3)
+  );
+  -webkit-mask: linear-gradient(#000 var(--a), transparent var(--z));
+  mask: linear-gradient(#000 var(--a), transparent var(--z));
+}
+.hm_ws::after {
+  background: rgba(92, 44, 12, 0.3);
+  -webkit-mask: linear-gradient(transparent var(--a), #000 var(--z));
+  mask: linear-gradient(transparent var(--a), #000 var(--z));
+}
+.hm_li {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hm_night .hm_li {
+  z-index: 3;
+}
+@keyframes hm_fl {
+  0% {
+    background-position: 33.3333% 0;
+  }
+  22% {
+    background-position: 66.6667% 0;
+  }
+  40% {
+    background-position: 33.3333% 0;
+  }
+  58% {
+    background-position: 100% 0;
+  }
+  74% {
+    background-position: 33.3333% 0;
+  }
+  86% {
+    background-position: 66.6667% 0;
+  }
+}
+.hm_gl {
+  left: calc((var(--x) - 64) * var(--n));
+  top: calc((var(--y) - 64) * var(--n));
+  width: calc(128 * var(--n));
+  height: calc(128 * var(--n));
+  background: url(/pictures/nt-l-glow.webp) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.6s linear;
+}
+.hm_night .hm_gl {
+  opacity: 1;
+}
+.ct_pane {
+  opacity: 0;
+  transition: opacity 0.6s linear;
+  background: linear-gradient(#1c2558 0 34%, #26316a 0 70%, #324080 0);
+}
+.hm_night .ct_pane {
+  opacity: 1;
+}
+.hm_night [data-f='street'] {
+  filter: brightness(0.4) saturate(0.8) hue-rotate(16deg);
+}
+.hm_night .wr_n0 [data-k='lamp'] .wr_im {
+  filter: brightness(1.14);
+}

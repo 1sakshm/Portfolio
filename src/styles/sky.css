@@ -1,0 +1,916 @@
+.sk_ph {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: #96c8e2 url(/pictures/nt-sky-day.webp) 0 100% / 16px 760px repeat-x;
+  image-rendering: pixelated;
+}
+.sk_ph_morning {
+  background-color: #b0ced6;
+  background-image: url(/pictures/nt-sky-morning.webp);
+}
+.sk_ph_evening {
+  background-color: #ac8ece;
+  background-image: url(/pictures/nt-sky-evening.webp);
+}
+.sk_ph_night {
+  background-color: #101432;
+  background-image: url(/pictures/nt-sky-night.webp);
+}
+.sk_ph.sk_now,
+.sk_ph.sk_new,
+.sk_ph.sk_was {
+  visibility: visible;
+}
+.sk_ph.sk_new {
+  animation: sk_dawn 1.7s linear both;
+}
+.sk_st {
+  position: absolute;
+  inset: 0;
+  background: url(/pictures/nt-stars1.webp) 0 0 / 640px 340px repeat-x;
+  image-rendering: pixelated;
+}
+.sk_st2 {
+  background-image: url(/pictures/nt-stars2.webp);
+  background-position: 210px 0;
+  animation: sk_twin 5s steps(6) infinite;
+}
+.sk_sky > * {
+  z-index: 3;
+}
+.sk_sky > .sk_ph {
+  z-index: 0;
+}
+.sk_sky > .sk_ph.sk_new {
+  z-index: 1;
+}
+.sk_sky > .sk_orb {
+  z-index: 2;
+}
+.sk_off .sk_new {
+  animation-play-state: running !important;
+}
+.sk_sky > .sk_orb {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  top: auto;
+  right: auto;
+}
+.sk_orb {
+  --u: 2px;
+  --ox: calc(var(--b0) - clamp(150px, 16.5vw, 250px));
+  --top: calc(var(--sh) - var(--so) - 176px);
+  transition: transform 2s cubic-bezier(0.4, 0, 0.4, 1);
+}
+.sk_orb[disabled] {
+  pointer-events: none;
+}
+.sk_orb .sk_s2 {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.sk_orb img {
+  transition: opacity 1.4s linear;
+}
+.sk_sun {
+  transform: translate(calc(var(--ox) + 40px), 180px);
+}
+.sk_moon {
+  transform: translate(calc(var(--ox) - 60px), 180px);
+}
+.nt_day .sk_sun,
+.nt_night .sk_moon {
+  transform: translate(var(--ox), calc(-1 * var(--top)));
+}
+.nt_morning .sk_sun {
+  transform: translate(calc(var(--ox) - 100px), -34px);
+}
+.nt_evening .sk_sun {
+  transform: translate(calc(var(--ox) + 20px), -6px);
+}
+.nt_day .sk_s2,
+.nt_night .sk_s1,
+.nt_evening .sk_s1,
+.nt_morning .sk_s1 {
+  opacity: 0;
+}
+.sk_cl img,
+.sk_bird .sk_i,
+.sk_dim,
+.sk_row,
+.sk_h > .sk_i,
+.sk_box,
+.sk_find .sk_w {
+  transition: filter 1.6s linear;
+}
+.sk_cl img {
+  filter: brightness(1) sepia(0) hue-rotate(0deg) saturate(1);
+}
+.nt_evening .sk_cl img {
+  filter: brightness(1.02) sepia(0.45) hue-rotate(-52deg) saturate(1.7);
+}
+.nt_morning .sk_cl img {
+  filter: brightness(1.03) sepia(0.5) hue-rotate(-12deg) saturate(1.5);
+}
+.nt_night .sk_cl img {
+  filter: brightness(0.38) sepia(1) hue-rotate(192deg) saturate(1.7);
+}
+.nt_night .sk_bird .sk_i {
+  filter: brightness(0.7);
+}
+.nt_night .sk_dim {
+  filter: brightness(0.68) saturate(0.9) hue-rotate(8deg);
+}
+.nt_night :is(.sk_row, .sk_h > .sk_i, .sk_box, .sk_find .sk_w) {
+  filter: brightness(0.5) saturate(0.85);
+}
+.nt_evening :is(.sk_row, .sk_h > .sk_i) {
+  filter: brightness(0.9);
+}
+.sk_lit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+}
+.nt_night .sk_lit {
+  visibility: visible;
+}
+.sk_me {
+  position: absolute;
+  left: calc(116 * var(--u));
+  top: calc(26 * var(--u));
+}
+.sk_pk {
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--hh));
+  height: var(--sh);
+  overflow: hidden;
+  cursor: pointer;
+  --p: 4px;
+}
+.sk_pb {
+  position: absolute;
+  inset: 0;
+  background: #a9d3e6;
+}
+.nt_morning .sk_pb {
+  background: #fcce96;
+}
+.nt_evening .sk_pb {
+  background: #f39ab2;
+}
+.nt_night .sk_pb {
+  background: #202a58;
+}
+.sk_pw {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.sk_hull {
+  position: absolute;
+  left: calc(-3150 * var(--p));
+  top: calc(-176 * var(--p));
+  width: calc(6300 * var(--p));
+  height: calc(360 * var(--p));
+  background: url(/pictures/nt-hull.webp) 0 0 / calc(700 * var(--p)) calc(360 * var(--p)) repeat-x;
+  image-rendering: pixelated;
+}
+.sk_hulln {
+  background-image: url(/pictures/nt-hullnight.webp);
+  visibility: hidden;
+}
+.nt_night .sk_hulln {
+  visibility: visible;
+}
+.sk_pg {
+  position: absolute;
+  overflow: hidden;
+  left: calc(-42 * var(--p));
+  top: calc(-49 * var(--p));
+  width: calc(84 * var(--p));
+  height: calc(98 * var(--p));
+}
+.sk_pwave {
+  animation: sk_pwave 1s step-end infinite;
+}
+.sk_pgrin {
+  transform: translateX(-75%);
+}
+.sk_hey {
+  position: absolute;
+  left: calc(50% + 8 * var(--p));
+  bottom: calc(50% + 65 * var(--p));
+  padding: 2px 22px 8px;
+  background: #fff6e4;
+  color: #26120f;
+  border: 4px solid #0e090c;
+  font-family: 'Jersey 10', Gabarito, sans-serif;
+  font-size: clamp(52px, 20 * var(--p), 88px);
+  line-height: 1;
+  opacity: 0;
+}
+.sk_hey::before,
+.sk_hey::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 100%;
+  width: 16px;
+  height: 12px;
+  background: #0e090c;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 75% 33%, 75% 66%, 50% 66%, 50% 100%, 0 100%);
+}
+.sk_hey::before {
+  top: calc(100% + 4px);
+}
+.sk_hey::after {
+  left: 22px;
+  background: #fff6e4;
+  width: 8px;
+  height: 8px;
+}
+.sk_hey.sk_hon {
+  opacity: 1;
+}
+.sk_sky,
+.sk_soil {
+  --u: 2px;
+  --b0: calc(100vw - var(--bw) - var(--pad));
+  --dn: clamp(-200px, (900px - var(--sh)) * 0.6, 190px);
+  --roof: var(--rf, calc(var(--bw) * 1.1275));
+}
+.sk_sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.sk_i {
+  display: block;
+  image-rendering: pixelated;
+  max-width: none;
+  flex: none;
+}
+.sk_w {
+  display: block;
+  overflow: hidden;
+}
+.sk_b {
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.sk_b:focus-visible {
+  outline: 3px solid #0e090c;
+  outline-offset: 2px;
+}
+.sk_soil .sk_b:focus-visible {
+  outline-color: #ffd66b;
+  outline-offset: -3px;
+}
+.sk_in {
+  display: block;
+  position: relative;
+}
+.sk_thru {
+  pointer-events: none;
+}
+.sk_thru a,
+.sk_thru button,
+.sk_thru p,
+.sk_thru img {
+  pointer-events: auto;
+}
+.sk_wait {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: sk_tick 9s linear both;
+}
+.sk_cl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: sk_drift 170s linear infinite;
+  will-change: transform;
+}
+.sk_c1 {
+  top: 22px;
+  animation-duration: 190s;
+  animation-delay: -38s;
+}
+.sk_c2 {
+  top: auto;
+  bottom: calc(232px - var(--dn));
+  animation-duration: 165s;
+  animation-delay: -50s;
+}
+.sk_c3 {
+  top: 112px;
+  animation-duration: 260s;
+  animation-delay: -106s;
+}
+.sk_c4 {
+  top: auto;
+  bottom: calc(140px - var(--dn) * 0.5);
+  animation-duration: 290s;
+  animation-delay: -62s;
+}
+.sk_fly {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation: sk_all 26s linear both;
+}
+.sk_p1 {
+  bottom: max(16px, (var(--sh) - 900px) * 0.3 + 170px);
+}
+.sk_p2 {
+  bottom: max(10px, (var(--sh) - 900px) * 0.3 + 160px);
+  animation-name: sk_back;
+}
+.sk_p3 {
+  bottom: max(4px, (var(--sh) - 900px) * 0.3 + 130px);
+}
+.sk_p1.sk_leg,
+.sk_p3.sk_leg {
+  animation: sk_gone 0.1s linear both;
+}
+.sk_bird {
+  top: clamp(4px, (var(--sh) - 660px) * 0.3, 80px);
+  height: 100px;
+  animation: sk_all 24s linear both;
+}
+.sk_bob {
+  position: relative;
+  animation: sk_bob 5s ease-in-out infinite;
+}
+.sk_bd {
+  position: absolute;
+}
+.sk_hb {
+  position: absolute;
+  left: 150px;
+  top: 4px;
+}
+.sk_f4 {
+  animation: sk_sheet 0.56s steps(4) infinite;
+}
+.sk_p1 .sk_f4 {
+  animation-duration: 0.72s;
+}
+.sk_bird .sk_hb .sk_f4 {
+  animation-duration: 0.8s;
+}
+.sk_wv {
+  animation: sk_wave 0.9s steps(2) infinite;
+}
+.sk_hi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: sk_morse 4.8s step-end infinite;
+}
+.sk_nod {
+  animation: sk_nod 0.9s ease-in-out 2;
+}
+.sk_say {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  bottom: calc(100% + 10px);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(290px, 80vw);
+  padding: 8px 12px;
+  background: #fff6e4;
+  color: #26120f;
+  border: 2px solid #0e090c;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 500;
+  text-align: left;
+  animation: sk_pop 6s linear both;
+}
+.sk_off,
+.sk_off * {
+  animation-play-state: paused !important;
+}
+.sk_off .sk_say {
+  animation-play-state: running !important;
+}
+.sk_soil {
+  position: relative;
+  z-index: 2;
+  height: var(--so);
+  background: #583c2e;
+  transition: background-color 1.6s linear;
+}
+.nt_night .sk_soil {
+  background: #2a1e19;
+}
+.sk_g {
+  position: absolute;
+  inset: -130px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sk_row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+}
+.sk_so {
+  top: 130px;
+}
+.sk_gr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(130px - 12 * var(--u));
+  height: calc(19 * var(--u));
+  overflow: hidden;
+}
+.sk_sw {
+  animation: sk_sway 3.2s steps(4) infinite;
+}
+.sk_h {
+  position: absolute;
+  top: calc(130px - 12 * var(--u));
+}
+.sk_ha {
+  left: min(8%, calc(var(--b0) - 336px));
+}
+.sk_hb2 {
+  left: min(24%, calc(var(--b0) - 180px));
+}
+.sk_box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-12 * var(--u));
+  height: calc(62 * var(--u));
+  overflow: hidden;
+}
+.sk_h .sk_say {
+  bottom: calc(100% + 28px);
+}
+.sk_bird .sk_say {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+.sk_an {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(8 * var(--u));
+  margin: 0 auto;
+  animation: sk_rise 11s both;
+}
+.sk_look {
+  animation: sk_look 11s step-end both;
+}
+.sk_pose .sk_look {
+  animation: none;
+  transform: translateX(-80%);
+}
+.sk_find {
+  position: absolute;
+}
+.sk_map {
+  left: 46%;
+  bottom: 10px;
+}
+.sk_fossil {
+  left: 62%;
+  bottom: 16px;
+}
+.sk_open {
+  transform: translateX(-50%);
+}
+.sk_pp {
+  position: absolute;
+  right: var(--pad);
+  bottom: 14px;
+  min-width: 92px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid #fff6e4;
+  border-radius: 0;
+  background: #38241d;
+  color: #fff6e4;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sk_pp:hover {
+  background: #26120f;
+}
+.sk_pp:focus-visible {
+  outline: 3px solid #ffd66b;
+  outline-offset: 3px;
+}
+.sk_sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sk_first .sk_p1 {
+  animation-delay: -7.4s;
+}
+.sk_first .sk_an {
+  animation-delay: -3s;
+}
+@media (max-width: 1099px) {
+  .sk_map {
+    left: 32%;
+  }
+  .sk_fossil {
+    left: 50%;
+  }
+}
+@media (max-height: 619px), (max-width: 767px) {
+  .sk_sky,
+  .sk_soil {
+    --u: 1px;
+  }
+  .sk_an .sk_b::before {
+    content: '';
+    position: absolute;
+    inset: -4px -8px;
+  }
+  .sk_pp {
+    bottom: 8px;
+  }
+  .sk_map {
+    left: 32%;
+    bottom: 8px;
+  }
+  .sk_fossil {
+    left: 46%;
+    bottom: 6px;
+  }
+}
+@media (max-height: 450px) {
+  .sk_hey {
+    left: calc(50% + 58 * var(--p));
+    bottom: calc(50% - 4 * var(--p));
+  }
+  .sk_p1,
+  .sk_p2,
+  .sk_p3 {
+    bottom: 8px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sk_fly {
+    animation-duration: 18s;
+  }
+  .sk_c1 {
+    display: none;
+  }
+  .sk_c2 {
+    bottom: calc(var(--roof) + 34px);
+  }
+  .sk_c3 {
+    top: auto;
+    bottom: calc(var(--roof) + 66px);
+  }
+  .sk_c4 {
+    bottom: calc(var(--roof) + 24px);
+  }
+  .sk_p1 {
+    bottom: calc(var(--roof) + 12px);
+  }
+  .sk_p2 {
+    bottom: calc(var(--roof) - 6px);
+  }
+  .sk_p3 {
+    bottom: calc(var(--roof) + 8px);
+  }
+  @media (min-width: 600px) {
+    .sk_p3 {
+      bottom: calc(var(--roof) - 28px);
+    }
+  }
+  .sk_bird {
+    top: auto;
+    bottom: calc(var(--roof) + 2px);
+  }
+  .sk_ha {
+    left: 5%;
+  }
+  .sk_hb2 {
+    left: auto;
+    right: 5%;
+  }
+  .sk_hb2 .sk_say {
+    left: auto;
+    right: 0;
+  }
+  .sk_first .sk_p1 {
+    animation-delay: -9.9s;
+  }
+}
+@media (max-width: 599px) {
+  .sk_so {
+    left: -690px;
+  }
+  .sk_map {
+    left: 20px;
+  }
+  .sk_fossil {
+    left: 88px;
+  }
+  .sk_pp {
+    min-width: 74px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 599px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  .sk_p1 {
+    bottom: calc(var(--roof) - 20px);
+  }
+  .sk_p2,
+  .sk_p3 {
+    bottom: calc(var(--roof) - 34px);
+  }
+  .sk_bird {
+    bottom: calc(var(--roof) - 66px);
+  }
+}
+@media (max-width: 599px) {
+  .sk_fossil .sk_say {
+    left: -68px;
+  }
+}
+@media (max-width: 599px) and (max-aspect-ratio: 1/1) {
+  .sk_first .sk_p1 {
+    animation-delay: -13s;
+  }
+}
+@media (max-height: 619px), (max-width: 767px) {
+  .sk_orb {
+    --u: 1px;
+  }
+  .sk_ph {
+    background-size: 8px 380px;
+  }
+  .sk_st {
+    background-size: 320px 170px;
+  }
+}
+@media (max-height: 619px) and (min-aspect-ratio: 1/1) {
+  .sk_orb {
+    --ox: calc(var(--b0) - 90px);
+    --top: calc(var(--sh) - var(--so) - 100px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sk_ph {
+    background-position: 0 calc(100% - var(--roof) * 0.72);
+  }
+  .sk_ph::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--roof) * 0.72);
+  }
+  .sk_ph_day::before {
+    background: #d2e9ec;
+  }
+  .sk_ph_morning::before {
+    background: #ffbe68;
+  }
+  .sk_ph_evening::before {
+    background: #ffde98;
+  }
+  .sk_ph_night::before {
+    background: #425086;
+  }
+  .sk_orb {
+    --ox: calc(100vw - var(--pad) - 128px);
+    --top: calc(var(--roof) + 6px);
+  }
+  .nt_morning .sk_sun {
+    transform: translate(calc(var(--pad) - 10px), calc(-4px - var(--roof)));
+  }
+  .nt_evening .sk_sun {
+    transform: translate(calc(var(--ox) - 40px), calc(4px - var(--roof)));
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sk_orb {
+    --u: 1.5px;
+    --ox: calc(100vw - var(--pad) - 88px);
+  }
+}
+@media (max-width: 599px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  .sk_orb {
+    --u: 1px;
+    --ox: calc(100vw - 66px);
+    --top: calc(var(--roof) - 24px);
+  }
+}
+@keyframes sk_tick {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sk_drift {
+  from {
+    transform: translateX(-310px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes sk_back {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-290px);
+  }
+}
+@keyframes sk_all {
+  from {
+    transform: translateX(-460px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes sk_gone {
+  from,
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes sk_bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(12px);
+  }
+}
+@keyframes sk_nod {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes sk_sheet {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sk_sway {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes sk_wave {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sk_pwave {
+  0%,
+  50% {
+    transform: translateX(-25%);
+  }
+  25% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes sk_dawn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sk_twin {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes sk_morse {
+  0%,
+  10%,
+  20%,
+  30%,
+  50%,
+  60% {
+    opacity: 1;
+  }
+  5%,
+  15%,
+  25%,
+  35%,
+  55%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sk_rise {
+  0% {
+    transform: translateY(100%);
+    animation-timing-function: ease-out;
+  }
+  5% {
+    transform: translateY(46%);
+    animation-timing-function: step-end;
+  }
+  11% {
+    transform: translateY(46%);
+    animation-timing-function: ease-out;
+  }
+  17% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(0);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes sk_look {
+  0%,
+  44%,
+  72% {
+    transform: translateX(0);
+  }
+  24% {
+    transform: translateX(-20%);
+  }
+  40%,
+  69%,
+  84% {
+    transform: translateX(-60%);
+  }
+  50% {
+    transform: translateX(-40%);
+  }
+  87% {
+    transform: translateX(0);
+  }
+}
+@keyframes sk_pop {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

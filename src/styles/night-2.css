@@ -1,0 +1,129 @@
+.hm_sw .hm_ph {
+  display: none;
+}
+@media (max-width: 599px) {
+  .hm_sw .hm_ph {
+    display: block;
+  }
+  .hm_sw .hm_nph {
+    display: none;
+  }
+  .hm_ws {
+    --x: var(--px) !important;
+    --y: var(--py) !important;
+  }
+}
+.hm_night .hm_ov {
+  z-index: 4;
+}
+.hm_night .hm_back {
+  z-index: 5;
+}
+.hm_night .hm_bd {
+  z-index: 3;
+}
+.hm_sw:has(.wr_n1, .wr_n2, .wr_n3) :is(.hm_ws, .hm_gl) {
+  opacity: 0;
+}
+.hm_night .hm_bd img {
+  filter: sepia(0.16) brightness(0.97);
+}
+.hm_night .hm_ov p a {
+  color: #6e120c !important;
+}
+.hm_dn {
+  flex: none;
+  pointer-events: auto;
+  margin-left: 22px;
+  width: 72px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hm_dn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -1px;
+}
+.hm_dk {
+  display: block;
+  position: relative;
+  width: 64px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 2px solid #0e090c;
+  background: #7fbfdf;
+  transition: background-color 0.3s linear;
+}
+.hm_dk i {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 26px;
+  height: 26px;
+  background: url(/pictures/nt-knob.webp) 0 0 / 52px 26px no-repeat;
+  image-rendering: pixelated;
+  transition: transform 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.hm_dn[aria-checked='true'] .hm_dk {
+  background: #232c62;
+  border-color: #fff3df;
+}
+.hm_in .hm_dn[aria-checked='true'] .hm_dk {
+  border-color: #0e090c;
+}
+.hm_dn[aria-checked='true'] .hm_dk i {
+  transform: translateX(32px);
+  background-position: -26px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm_tx,
+  .hm_nv a,
+  .hm_hd,
+  .hm_dk,
+  .hm_dk i,
+  .hm_lights,
+  .hm_ws,
+  .hm_gl {
+    transition: none !important;
+  }
+  .hm_night .hm_fl {
+    animation: none;
+  }
+}
+@media (max-width: 599px) {
+  .hm_dn {
+    position: absolute;
+    top: 52px;
+    right: 10px;
+    margin: 0;
+  }
+  .hm_tx p::before {
+    content: '';
+    float: right;
+    width: 66px;
+    height: 38px;
+  }
+}
+@media (max-width: 345px) {
+  .hm_nv a {
+    letter-spacing: -0.03em;
+  }
+}
+@media (max-width: 599px) and (min-aspect-ratio: 1/1) {
+  .hm_dn {
+    position: static;
+    margin-left: 8px;
+  }
+  .hm_nv {
+    flex: 1;
+    width: auto;
+  }
+  .hm_tx p::before {
+    display: none;
+  }
+}
