@@ -13,6 +13,13 @@ export const toys = (stage, o) => {
       k = b.width / 1600 || 1;
     return { k, l: Math.max(0, -b.left / k), r: Math.min(1600, (window.innerWidth - b.left) / k) };
   };
+  // where the styles put a thing: a phone has another arrangement than a wide screen
+  const at = (el) => {
+    const b = stage.getBoundingClientRect(),
+      e = el.getBoundingClientRect(),
+      k = b.width / 1600 || 1;
+    return [e.left - b.left, e.top - b.top, e.width, e.height].map((v) => step4(v / k));
+  };
   const put = (t) => {
     t.el.style.transform =
       t.x || t.y || t.r
@@ -221,6 +228,7 @@ export const toys = (stage, o) => {
     return z;
   };
   return {
+    at,
     add,
     zone,
     box,

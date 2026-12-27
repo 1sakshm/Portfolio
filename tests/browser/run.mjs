@@ -1,5 +1,5 @@
 // The site in a real browser: addresses, back and forward, night, slow and broken connections, no scripts.
-// node tests/browser/run.mjs [part]   parts: ways, trouble, night
+// node tests/browser/run.mjs [part]   parts: ways, trouble, night, phones, screens
 import { build } from '../../scripts/build.mjs';
 import { serve } from '../../scripts/dev.mjs';
 import { open, sleep } from './chrome.mjs';
@@ -157,7 +157,94 @@ const PARTS = {
       }
     b.errors.length = 0; // the scripts were blocked on purpose
   },
+  // on every screen: nothing cut off, nothing out of reach, no text under a thing, and the page is never wider than the screen
+  async phones(b, at, is) {
+    await fits(
+      b,
+      at,
+      is,
+      [
+        [320, 568],
+        [360, 640],
+        [375, 553],
+        [390, 664],
+        [412, 915],
+        [430, 932],
+        [540, 720],
+        [700, 900],
+        [667, 375],
+        [844, 390],
+      ],
+      true,
+    );
+  },
+  async screens(b, at, is) {
+    await fits(
+      b,
+      at,
+      is,
+      [
+        [768, 1024],
+        [820, 1180],
+        [932, 430],
+        [1024, 768],
+        [1180, 820],
+      ],
+      true,
+    );
+    await fits(
+      b,
+      at,
+      is,
+      [
+        [1280, 720],
+        [1366, 768],
+        [1536, 864],
+        [1920, 1080],
+        [2560, 1440],
+      ],
+      false,
+    );
+  },
 };
+const LOOK = (least) => `
+  const least = ${least};  const W = document.documentElement.clientWidth, H = innerHeight, bad = [], name = (e) => e.getAttribute('aria-label') || e.textContent.trim() || e.className;
+  const box = (e) => e.getBoundingClientRect(), over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  const seen = (e) => !e.closest('[aria-hidden=true]') && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && getComputedStyle(e).pointerEvents !== 'none' && box(e).width > 2;
+  if (document.documentElement.scrollWidth > W) bad.push('the page is ' + document.documentElement.scrollWidth + ' wide');
+  const room = document.querySelector('[data-pg]');
+  const all = [...document.querySelectorAll('.hm_nv a, .hm_dn' + (room ? ', .hm_back, .hm_sg button, .hm_ov button, .hm_ov a' : ', .hm_tx a, .rm, .hm_cd summary, .sk_pp'))].filter(seen);
+  for (const e of all) {
+    e.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = box(e);
+    if (r.left < -1 || r.right > W + 1) bad.push(name(e) + ' is cut off (' + Math.round(r.left) + ' to ' + Math.round(r.right) + ' of ' + W + ')');
+    if (r.width < least || r.height < least) bad.push(name(e) + ' is only ' + Math.round(r.width) + ' by ' + Math.round(r.height));
+    let hit = false;
+    for (const x of [0.5, 0.2, 0.8]) for (const y of [0.5, 0.2, 0.8]) hit ||= e.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y));
+    if (!hit) bad.push(name(e) + ' cannot be reached');
+  }
+  scrollTo({ top: 0, behavior: 'instant' });
+  const words = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+  if (room) {
+    const t = [...document.querySelectorAll('.hm_ov h1, .hm_ov p')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.textContent.trim() && !e.querySelector('button'));
+    for (const p of t) for (const e of all) if (e.closest('.hm_sg') && !e.closest('.wr_bar') && over(words(p), box(e))) bad.push('“' + p.textContent.trim().slice(0, 20) + '” is over ' + name(e));
+  } else {
+    const p = words([...document.querySelectorAll('.hm_tx p')].find((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }))), house = box(document.querySelector('.hm_bw')), nav = box(document.querySelector('.hm_nv'));
+    if (document.documentElement.scrollHeight > H) bad.push('home scrolls');
+    if (p.top < nav.bottom + 6) bad.push('the text is right under the menu');
+    if (over(p, house)) bad.push('the text is on the building');
+    if (over(p, box(document.querySelector('.hm_dk')))) bad.push('the text is under the switch');
+    const [above, below] = innerWidth > innerHeight ? [p.top - 64, H - 0.17 * H - p.bottom] : [p.top - nav.bottom, house.top - p.bottom];
+    if (Math.abs(above - below) > H * 0.12) bad.push('the text is not in the middle: ' + Math.round(above) + ' above, ' + Math.round(below) + ' below');
+  }
+  return bad.join('; ');`;
+async function fits(b, at, is, sizes, mobile) {
+  for (const [w, h] of sizes)
+    for (const k of ['', ...ROOMS]) {
+      await b.go(at + '/' + k, w, h, { mobile });
+      is(`${w}x${h} ${k || 'home'} fits`, await b.ev(LOOK(mobile ? 24 : 18)), '');
+    }
+}
 
 const parts = process.argv[2] ? [process.argv[2]] : Object.keys(PARTS);
 if (!process.env.BUILT) await build({ quiet: true });

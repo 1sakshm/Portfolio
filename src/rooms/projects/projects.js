@@ -51,15 +51,6 @@ export const kit = (stage, page, toys, calm, self) => {
       'tie1',
       'tie2',
     ],
-    SIZE = {
-      teal: [31, 127, 23, 32],
-      amber: [56, 138, 17, 22],
-      plum: [75, 131, 20, 28],
-      cube: [308, 85, 21, 25],
-      octa: [330, 82, 23, 28],
-      pyr: [354, 85, 22, 25],
-      pliers: [314, 150, 38, 17],
-    },
     ARC = [
       [812, 427],
       [802, 409],
@@ -379,7 +370,7 @@ export const kit = (stage, page, toys, calm, self) => {
   };
   for (const el of root.querySelectorAll('[data-toy]')) {
     const k = el.dataset.toy,
-      [x, y, w, h] = SIZE[k].map((v) => v * 4),
+      [x, y, w, h] = T.at(el),
       shade = one('[data-shade="' + k + '"]');
     all[k] = T.add(el, {
       key: k,
@@ -396,7 +387,9 @@ export const kit = (stage, page, toys, calm, self) => {
         if (k in INKS) {
           hop(q);
           paint(ink === k ? '' : k);
-          tell(ink ? 'The thread is ' + { teal: 'teal', amber: 'amber', plum: 'purple' }[k] + ' now.' : 'The thread is white again.');
+          tell(
+            ink ? 'The thread is ' + { teal: 'teal', amber: 'amber', plum: 'purple' }[k] + ' now.' : 'The thread is white again.',
+          );
         } else if (k === 'pliers') {
           if (q.mode !== 'air' && !q.mine) snip(q);
         } else if (q.mode !== 'air') atMe(q);
@@ -1105,7 +1098,9 @@ export const kit = (stage, page, toys, calm, self) => {
             spr(
               'duck',
               Math.round(duck.x),
-              Math.round(flood > 0.12 ? R.feet - 26 - 36 * flood + Math.sin(tick * 4) * 2 : R.feet - 28 - Math.abs(Math.sin(tick * 7)) * 7),
+              Math.round(
+                flood > 0.12 ? R.feet - 26 - 36 * flood + Math.sin(tick * 4) * 2 : R.feet - 28 - Math.abs(Math.sin(tick * 7)) * 7,
+              ),
             );
           for (const l of leaks) {
             const f = l.fly;
@@ -1273,7 +1268,12 @@ export const kit = (stage, page, toys, calm, self) => {
           }
           const c = cv.getBoundingClientRect(),
             keyed = !e.detail;
-          hit(k, keyed ? null : ((e.clientX - c.left) / c.width) * R.w, keyed ? null : ((e.clientY - c.top) / c.height) * R.h, keyed);
+          hit(
+            k,
+            keyed ? null : ((e.clientX - c.left) / c.width) * R.w,
+            keyed ? null : ((e.clientY - c.top) / c.height) * R.h,
+            keyed,
+          );
         });
         on(narrow, 'change', () => {
           fresh();
@@ -1594,6 +1594,8 @@ export const kit = (stage, page, toys, calm, self) => {
     for (const g of lines) off(g, g.dataset.line !== n);
     off(knot, true);
   };
+  // while I am up, what lies on the bench is in front of me and what is still on a shelf is behind me
+  const LOOSE = ['cube', 'octa', 'pyr', 'teal', 'amber', 'plum'];
   return {
     zone: T.zone,
     wow: () => {
@@ -1609,12 +1611,12 @@ export const kit = (stage, page, toys, calm, self) => {
       away = true;
       one('.pr_me').style.visibility = 'hidden';
       lineOf('slack');
-      for (const k of ['cube', 'octa', 'pyr']) all[k].el.style.zIndex = all[k].mode === 'home' ? '' : 3;
+      for (const k of LOOSE) all[k].el.style.zIndex = all[k].mode === 'home' ? '' : 3;
     },
     back() {
       away = false;
       one('.pr_me').style.visibility = '';
-      for (const k of ['cube', 'octa', 'pyr']) all[k].el.style.zIndex = '';
+      for (const k of LOOSE) all[k].el.style.zIndex = '';
       turn = 0;
       show('rest');
       play([['grin', 700]]);
@@ -1622,7 +1624,7 @@ export const kit = (stage, page, toys, calm, self) => {
     stop() {
       away = false;
       one('.pr_me').style.visibility = '';
-      for (const k of ['cube', 'octa', 'pyr']) all[k].el.style.zIndex = '';
+      for (const k of LOOSE) all[k].el.style.zIndex = '';
       ac.abort();
       if (eye) eye.disconnect();
       if (flow && flow.stop) flow.stop();

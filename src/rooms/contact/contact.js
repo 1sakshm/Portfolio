@@ -1,3 +1,4 @@
+import { phone } from '../../scripts/screen.js';
 export const state = { ct_on: '' };
 
 // what the markup shows: every {{name}} in contact.html comes from here. `this` is the building
@@ -102,7 +103,7 @@ export const kit = (stage, page, toys, calm, self) => {
   ])
     S[k] = strip(k);
   // the paper note: the one place where the room says something
-  const note = $('.ct_note');
+  const note = page.querySelector('.ct_note');
   let nt = 0;
   const say = (t, quiet) => {
     note.setAttribute('aria-live', quiet ? 'off' : 'polite');
@@ -111,7 +112,7 @@ export const kit = (stage, page, toys, calm, self) => {
     drop(nt);
     nt = later(() => note.classList.remove('ct_on'), Math.max(4600, t.length * 80));
   };
-  const tidy = $('.ct_tidy'),
+  const tidy = page.querySelector('.ct_tidy'),
     moved = () => tidy.classList.add('ct_on');
   const inView = () => {
     const b = stage.getBoundingClientRect();
@@ -244,6 +245,22 @@ export const kit = (stage, page, toys, calm, self) => {
     });
   });
   // ---- things that can be carried about, and the scales
+  // where a thing can stand: from, to, height. The pan of the scales is the second one. A phone has another arrangement
+  const small = phone(),
+    [PAN, PANY] = small ? [167, 21] : [81, 125],
+    STAND = small
+      ? [
+          [99, 223, 53],
+          [150, 184, PANY],
+          [-9, 228, 157],
+          [187, 226, 176],
+        ]
+      : [
+          [21, 67, 111],
+          [64, 98, PANY],
+          [-9, 228, 157],
+          [337, 376, 176],
+        ];
   const sc = $('[data-k="scales"]'),
     T = toys(stage, {
       calm,
@@ -253,10 +270,7 @@ export const kit = (stage, page, toys, calm, self) => {
           was = t.lb ?? b;
         let f = 208;
         for (const [l, r, y] of [
-          [21, 67, 111],
-          [64, 98, 125],
-          [-9, 228, 157],
-          [337, 376, 176],
+          ...STAND,
           ...load
             .filter((q) => q !== t && q.mode !== 'air' && q.mode !== 'held')
             .map((q) => {
@@ -273,7 +287,7 @@ export const kit = (stage, page, toys, calm, self) => {
   const low = (t) => {
       t.lb = (t.y0 + t.y + t.h) / 4;
     },
-    onPan = (t) => t.mode === 'rest' && Math.abs((t.x0 + t.x + t.w / 2) / 4 - 81) < 17.5 && (t.y0 + t.y + t.h) / 4 < 127;
+    onPan = (t) => t.mode === 'rest' && Math.abs((t.x0 + t.x + t.w / 2) / 4 - PAN) < 17.5 && (t.y0 + t.y + t.h) / 4 < PANY + 2;
   let last = '';
   const kg = (g) => (g >= 1000 ? Math.floor(g / 1000) + '\u00a0kg ' : '') + (g % 1000 ? (g % 1000) + '\u00a0g' : ''),
     weigh = () => {
@@ -292,12 +306,14 @@ export const kit = (stage, page, toys, calm, self) => {
         q.toss(0, 0);
       }
   };
-  const thing = (k, x, y, w, h, vw, vh, g, n) => {
-    const t = T.add($('[data-k="' + k + '"]'), {
-      x: x * 4,
-      y: y * 4,
-      w: w * 4,
-      h: h * 4,
+  const thing = (k, vw, vh, g, n) => {
+    const el = $('[data-k="' + k + '"]'),
+      [x, y, w, h] = T.at(el);
+    const t = T.add(el, {
+      x,
+      y,
+      w,
+      h,
       vw,
       vh,
       g,
@@ -324,20 +340,21 @@ export const kit = (stage, page, toys, calm, self) => {
           return;
         }
         loose(q);
-        if (T.box().l < 256) {
+        const seen = small || T.box().l < 256;
+        if (seen) {
           moved();
-          q.set(324 - q.w / 2, 330 - q.h);
+          q.set(PAN * 4 - q.w / 2, (PANY - (small ? 14 : 42)) * 4 - q.h);
         }
         low(q);
-        q.toss(0, T.box().l < 256 ? 0 : -620);
+        q.toss(0, seen ? 0 : -620);
       },
     });
     load.push(t);
     return t;
   };
-  thing('parcel', 23, 88, 24, 23, 19, 16, 900, 'a small parcel');
-  thing('plant', 45, 80, 24, 31, 15, 24, 1400, 'the plant');
-  const mug = thing('mug', 168, 134, 24, 23, 13, 14, 300, 'the mug');
+  thing('parcel', 19, 16, 900, 'a small parcel');
+  thing('plant', 15, 24, 1400, 'the plant');
+  const mug = thing('mug', 13, 14, 300, 'the mug');
   sc.addEventListener(
     'click',
     () => {
@@ -553,7 +570,9 @@ export const kit = (stage, page, toys, calm, self) => {
         if (!acting) {
           if (!awake) {
             const r = Math.random();
-            cat(radio ? (S.cat.at === 3 ? 'sleep0' : 'tail') : S.cat.at ? 'sleep0' : r < 0.1 ? 'ear' : r < 0.18 ? 'tail' : 'sleep1');
+            cat(
+              radio ? (S.cat.at === 3 ? 'sleep0' : 'tail') : S.cat.at ? 'sleep0' : r < 0.1 ? 'ear' : r < 0.18 ? 'tail' : 'sleep1',
+            );
             if (now > own && inView()) wake();
           } else if (now - since > 9000 && now > own && inView()) {
             own = now + rnd(45000, 70000);
@@ -889,7 +908,8 @@ export const kit = (stage, page, toys, calm, self) => {
   );
   let free = null;
   const shelf = () => {
-    for (const t of load) t.el.style.zIndex = t.mode === 'home' ? '' : 3;
+    // on a phone the scales are on the wall, so what lies on them is behind me too
+    for (const t of load) t.el.style.zIndex = t.mode === 'home' || (small && t.y0 + t.y + t.h < 480) ? '' : 3;
   };
   return {
     zone: T.zone,

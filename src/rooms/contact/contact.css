@@ -1,3 +1,6 @@
+.ct_over {
+  width: calc(182 * var(--n));
+}
 .ct_live {
   position: absolute;
   inset: 0;
@@ -59,7 +62,7 @@
   text-wrap: pretty;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
+  pointer-events: none !important;
 }
 .ct_note.ct_on,
 .ct_tidy.ct_on {
@@ -92,14 +95,6 @@
 .ct_tidy:focus-visible {
   outline: 4px solid var(--lffd98a);
   outline-offset: 2px;
-}
-.ct_over {
-  position: absolute;
-  top: 11.6%;
-  left: max(calc(50% - 50vw + clamp(20px, 5vw, 72px)), 4.5%);
-  width: 730px;
-  color: var(--t23130f);
-  font-family: Gabarito, 'Trebuchet MS', sans-serif;
 }
 .ct_h1 {
   margin: 0;
@@ -536,9 +531,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ct_note {
-    left: 66.5%;
-    top: 3%;
-    width: 250px;
+    left: min(50% + 66 * var(--n), 100% - 256px);
+    top: calc(-209 * var(--n));
+    width: 236px;
     border-width: 2px;
     font-size: 17px;
     padding: 14px 12px 10px;
@@ -549,23 +544,21 @@
   .ct_tidy {
     border-width: 2px;
     font-size: 15px;
-    width: 12%;
-    left: 44.6%;
-    top: 78.8%;
+    width: 96px;
+    left: calc(50% - 21 * var(--n));
+    top: calc(-46 * var(--n));
     min-height: 44px;
     padding: 2px;
+  }
+  .ct_live [data-k^='to_'] {
+    width: 5% !important;
+    height: 8.33333% !important;
   }
   .ct_b:focus-visible {
     outline-width: 3px;
   }
 }
 @media (max-width: 799px) {
-  .ct_note {
-    left: 26.5%;
-    top: 2%;
-    width: 236px;
-    font-size: 16px;
-  }
   .ct_topics {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -618,5 +611,124 @@
   .ct_sheet,
   .ct_wk {
     animation: none !important;
+  }
+}
+/* a phone: this room is wider than the others, so it is drawn a little smaller. Everything that stood left of the counter is on one
+   long shelf over my head, the postcards hang over the door, and the big parcel stands in front of the counter */
+@media (--phone) {
+  [data-pg='contact'] {
+    --n: 1.5px;
+    --cx: 215;
+    --wall: calc(12 * var(--n));
+  }
+  .ct_live {
+    overflow: visible;
+  }
+  .ct_live [data-k='parcel'] {
+    left: 25.5% !important;
+    top: 13.8889% !important;
+  }
+  .ct_live [data-k='plant'] {
+    left: 30.75% !important;
+    top: 10.1852% !important;
+  }
+  .ct_live [data-k='scales'] {
+    left: 37.25% !important;
+    top: 9.25926% !important;
+  }
+  .ct_live [data-k='radio'] {
+    left: 47.75% !important;
+    top: 10.6481% !important;
+  }
+  .ct_live [data-k='to_research'] {
+    left: 71.5% !important;
+    top: 5.09259% !important;
+  }
+  .ct_live [data-k='to_projects'] {
+    left: 76.5% !important;
+    top: 5.09259% !important;
+  }
+  .ct_live [data-k='to_experience'] {
+    left: 71.5% !important;
+    top: 13.4259% !important;
+  }
+  .ct_live [data-k='to_writing'] {
+    left: 76.5% !important;
+    top: 13.4259% !important;
+  }
+  .ct_live [data-k='big'] {
+    left: 45.5% !important;
+    top: 76.8518% !important;
+  }
+  .ct_live .ct_stamper {
+    left: 53.5% !important;
+    top: 65.2778% !important;
+  }
+  .ct_live .ct_notes {
+    left: 49.25% !important;
+    top: 8.33333% !important;
+  }
+  .ct_live [data-f='big'] {
+    left: 43.5% !important;
+    top: 76.8518% !important;
+  }
+  .ct_live .ct_items {
+    left: 48% !important;
+    top: 67.5926% !important;
+  }
+  .ct_live :is([data-k='parcel'], [data-k='plant'], [data-k='mug'])::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+  .ct_note {
+    left: 20px;
+    right: 20px;
+    top: calc(-18 * var(--n));
+    width: auto;
+    max-width: 420px;
+    font-size: 16px;
+  }
+  .ct_tidy {
+    left: auto;
+    right: 20px;
+    top: 64px;
+    width: 112px;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    color: var(--tfff3df);
+    font-size: 16px;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .ct_page {
+    padding-top: 66px;
+  }
+  .lt_m_contact {
+    --bx: 190;
+  }
+}
+@media (--phone) {
+  @media (max-width: 349px) {
+    [data-pg='contact'] {
+      --n: 1.35px;
+    }
+  }
+}
+@media (--phone) {
+  @media (min-width: 470px) {
+    [data-pg='contact'] {
+      --n: 2px;
+    }
+  }
+}
+@media (--phone) {
+  @media (min-width: 705px) {
+    [data-pg='contact'] {
+      --n: 3px;
+    }
   }
 }

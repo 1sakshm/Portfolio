@@ -1,7 +1,7 @@
 .ex_page {
   position: relative;
   z-index: 1;
-  margin-top: -152px;
+  margin-top: calc(-38 * var(--n));
   padding: 0 clamp(12px, 5vw, 72px) 72px;
   font-family: Gabarito, 'Trebuchet MS', sans-serif;
   color: var(--tf0f6ee);
@@ -14,32 +14,18 @@
 .ex_page h1,
 .ex_page h2,
 .ex_page h3,
-.ex_page ol,
-.ex_over h1,
-.ex_over p {
+.ex_page ol {
   margin: 0;
   padding: 0;
 }
 .ex_over {
-  position: absolute;
-  top: 10.4%;
-  left: max(9.5%, calc(50% - 50vw + clamp(20px, 5vw, 72px)));
-  width: 480px;
-  color: var(--t2a1710);
-  font-family: Gabarito, 'Trebuchet MS', sans-serif;
+  width: calc(134 * var(--n));
 }
-.ex_over h1,
 .ex_under h1 {
   font-family: 'Jersey 10', Gabarito, sans-serif;
   font-weight: 400;
   font-size: 104px;
   line-height: 0.86;
-}
-.ex_over p {
-  margin-top: 14px;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 500;
 }
 .ex_over p span {
   display: block;
@@ -480,7 +466,7 @@
   position: absolute;
   left: 44.75%;
   bottom: 71.3%;
-  width: 476px;
+  width: calc(119 * var(--n));
   display: flex;
   flex-wrap: wrap-reverse;
   gap: 8px;
@@ -545,12 +531,6 @@
     clip-path: inset(0 0 0 0);
   }
 }
-@media (max-width: 659.98px) {
-  .ex_wn,
-  .ex_gl {
-    display: none;
-  }
-}
 @media (max-width: 1299.98px) {
   .ex_tl {
     --up: 350px;
@@ -570,9 +550,6 @@
   }
 }
 @media (max-width: 1119.98px) {
-  .ex_over p {
-    font-size: 17px;
-  }
   .ex_n {
     font-size: 20px;
   }
@@ -593,16 +570,16 @@
 }
 @media (max-width: 999.98px) {
   .ex_page {
-    margin-top: -84px;
-    padding-left: clamp(12px, 5vw, 72px);
-    padding-right: clamp(12px, 5vw, 72px);
+    margin-top: calc(-42 * var(--n));
+    padding-left: clamp(20px, 5vw, 72px);
+    padding-right: clamp(20px, 5vw, 72px);
   }
   .ex_over {
     display: none;
   }
   .ex_under {
     display: block;
-    padding: 0 8px 28px;
+    padding: 0 0 28px;
   }
   .ex_under h1 {
     font-size: clamp(64px, 19vw, 96px);
@@ -687,7 +664,7 @@
     position: sticky;
     bottom: 0;
     z-index: 2;
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     gap: 16px;
     margin: 12px -12px 0;
     padding: 14px 12px;
@@ -695,22 +672,22 @@
     border-top: 4px solid var(--lf0f6ee);
   }
   .ex_pn {
-    font-size: 27px;
+    font-size: 25px;
     line-height: 0.95;
   }
   .ex_pw {
     display: none;
   }
   .ex_pc {
-    margin-top: 6px !important;
-    font-size: 17px;
+    margin-top: 5px !important;
+    font-size: 16px;
     line-height: 1.3;
   }
   .ex_nx {
     display: none;
   }
   .ex_say {
-    min-height: 148px;
+    min-height: 112px;
     justify-content: center;
   }
   .ex_ew {
@@ -742,5 +719,57 @@
 @media (prefers-reduced-motion: reduce) {
   .ex_page * {
     animation: none !important;
+  }
+}
+/* a phone: the window opens over my head, the globe has a shelf of its own, and the buttons are on the front of the desk */
+@media (--phone) {
+  [data-pg='experience'] {
+    --wall: calc(16 * var(--n));
+  }
+  .ex_stg .ex_bs {
+    top: -7.40741%;
+    height: 107.40741%;
+  }
+  .ex_stg .ex_wn {
+    left: 29.25% !important;
+    top: -5.55556% !important;
+  }
+  .ex_stg .ex_gl {
+    left: 46.75% !important;
+    top: 4.62963% !important;
+  }
+  .ex_stg .ex_pl {
+    left: 32.25% !important;
+    top: 1.38889% !important;
+  }
+  .ex_note {
+    top: calc(163 * var(--n));
+    left: max(20px, 50vw - 230px);
+    left: calc(200 * var(--n) - min(50vw - 20px, 230px));
+    right: auto;
+    width: min(100vw - 40px, 460px);
+    text-align: left;
+  }
+  .ex_ct {
+    top: calc(163 * var(--n) + 26px);
+    bottom: auto;
+    left: calc(200 * var(--n) - min(50vw - 20px, 230px));
+    width: min(100vw - 40px, 460px);
+    flex-wrap: wrap;
+  }
+  .ex_ct button {
+    background: var(--bfff3df);
+  }
+  .ex_ct .ex_all {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tfff3df);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .ex_page {
+    margin-top: calc(163 * var(--n) + 26px + 44px + 40px - 216 * var(--n));
   }
 }

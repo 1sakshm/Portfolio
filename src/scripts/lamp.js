@@ -1,4 +1,6 @@
 // the candle, lantern or lamp of a room, and the matches
+import { phone } from './screen.js';
+
 export const lamp = (name, sw, calm, self, kit) => {
   const J = { mid: 100, up: 34, top: -15, steps: 8 },
     R = {
@@ -1453,10 +1455,9 @@ export const lamp = (name, sw, calm, self, kit) => {
     box = q('.lt_m'),
     stick = q('.lt_mt'),
     smoke = q('.lt_pf'),
-    says = q('.lt_say'),
-    small = matchMedia('(max-width:599px)');
+    says = q('.lt_say');
   const dark = () => self.state.nt_p === 'night',
-    kind = () => (small.matches && R.set.phone ? 'phone' : 'wide'),
+    kind = () => (phone() && R.set.phone ? 'phone' : 'wide'),
     set = () => R.set[kind()],
     lampB = () => q('.lt_b[data-lt=' + kind() + ']'),
     tell = (t) => {

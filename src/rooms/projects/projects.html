@@ -42,7 +42,7 @@
       />
       <div class="hm_sg" data-stage="projects" data-late="">
         <div class="pr_st">
-          <img class="pr_full" src="/pictures/pr-room.webp" alt="" />
+          <picture><source media="(--phone)" srcset="/pictures/pr-room-p.webp" /><img class="pr_full" src="/pictures/pr-room.webp" alt="" /></picture>
           <svg class="pr_px pr_shades" viewBox="0 0 400 216" shape-rendering="crispEdges" aria-hidden="true">
             <g data-shade="teal"><path fill="#ceb589" d="M53 131h4v24h-4zM54 155h3v1h-3z"></path></g>
             <g data-shade="amber"><path fill="#ceb589" d="M72 142h4v14h-4z"></path></g>
@@ -291,8 +291,8 @@
         </p>
       </div>
       <div class="pr_desk">
-        <button type="button" class="pr_toss">Throw something</button
-        ><button type="button" class="pr_all pr_off">Put everything back</button>
+        <p>Throw something at me. Tap a spool to change the thread.</p>
+        <button type="button" class="pr_all pr_off">Put everything back</button>
       </div>
       <span class="pr_edge" aria-hidden="true"></span>
     </div>
@@ -302,6 +302,7 @@
       <div class="pr_intro">
         <svg
           class="pr_t pr_ph"
+          preserveAspectRatio="none"
           viewBox="-200 0 400 26"
           aria-hidden="true"
           style="

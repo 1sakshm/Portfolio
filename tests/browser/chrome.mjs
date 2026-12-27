@@ -110,6 +110,8 @@ export async function open(port) {
     async close() {
       await send('Browser.close').catch(() => {});
       p.kill();
+      await sleep(300);
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); // its throw-away profile
     },
   };
 }

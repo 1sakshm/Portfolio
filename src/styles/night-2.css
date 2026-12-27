@@ -1,7 +1,7 @@
 .hm_sw .hm_ph {
   display: none;
 }
-@media (max-width: 599px) {
+@media (--phone) {
   .hm_sw .hm_ph {
     display: block;
   }
@@ -99,17 +99,14 @@
   .hm_dn {
     position: absolute;
     top: 52px;
-    right: 10px;
+    right: calc(var(--pad) - 4px);
     margin: 0;
-  }
-  .hm_tx p::before {
-    content: '';
-    float: right;
-    width: 66px;
-    height: 38px;
   }
 }
 @media (max-width: 345px) {
+  .hm_root {
+    --pad: 14px;
+  }
   .hm_nv a {
     letter-spacing: -0.03em;
   }
@@ -122,8 +119,5 @@
   .hm_nv {
     flex: 1;
     width: auto;
-  }
-  .hm_tx p::before {
-    display: none;
   }
 }

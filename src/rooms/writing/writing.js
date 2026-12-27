@@ -1,3 +1,5 @@
+import { phone } from '../../scripts/screen.js';
+
 export const state = { wr_i: 0 };
 
 // what the markup shows: every {{name}} in writing.html comes from here. `this` is the building
@@ -73,7 +75,11 @@ export const kit = (stage, page, toys, calm, self) => {
       page.querySelector('.hm_back'),
       page.querySelector('.wr_over'),
     ].filter(Boolean),
-    small = matchMedia('(max-width: 999px)');
+    small = matchMedia('(max-width: 999px), (hover: none)');
+  // a phone has the shelves elsewhere: where to look at them, how the bird gets to my head, where the last book lands, and the bookworm's other hole
+  const W = phone()
+    ? { l: [139, 92, 3.5], u: [254, 26, 2.5], r: [144, 37, 2.5], bird: [-34, 41, 12], drop: [-30, 114], hole: [18, -62] }
+    : { l: [139, 92, 3.5], u: [341, 44, 2.5], r: [333, 99, 2.5], bird: [-121, 23, 34], drop: [-7, 52], hole: [205, 0] };
   // timers belong to a named job; starting a job again, or ending it, drops everything it still had planned
   const jobs = new Map(),
     end = (k) => {
@@ -148,7 +154,7 @@ export const kit = (stage, page, toys, calm, self) => {
       y = 0,
       k = 1;
     if (zoom) {
-      const c = { l: [139, 92, 3.5], u: [341, 44, 2.5], r: [333, 99, 2.5] }[zoom];
+      const c = W[zoom];
       k = c[2];
       x = Math.min(l, Math.max(r - 400 * k, (l + r) / 2 - k * c[0]));
       y = 82 - k * c[1];
@@ -208,7 +214,7 @@ export const kit = (stage, page, toys, calm, self) => {
     no(B.peep, !night || turned);
     if (!night || turned) return;
     if (fell) spot = 0;
-    put(B.peep, spot ? 205 : 0, 0);
+    put(B.peep, spot ? W.hole[0] : 0, spot ? W.hole[1] : 0);
     fr(p, 'peep1');
     if (calm) return;
     const blink = () => {
@@ -451,8 +457,7 @@ export const kit = (stage, page, toys, calm, self) => {
       im('u1').classList.add('wr_gone');
       no(bird, false);
       say('Very light reading', 'It always comes back.');
-      const X = -121,
-        Y = 23,
+      const [X, Y, up] = W.bird,
         home = () => {
           back();
           if (sayT.textContent === 'Very light reading') say();
@@ -473,7 +478,7 @@ export const kit = (stage, page, toys, calm, self) => {
       look('right', 1500);
       const N = 22,
         wing = ['b2', 'b1', 'b0', 'b1'],
-        way = (p) => [X * p, Y * p - 34 * Math.sin(Math.PI * p) + 3 * Math.sin(p * 19)],
+        way = (p) => [X * p, Y * p - up * Math.sin(Math.PI * p) + 3 * Math.sin(p * 19)],
         fly = (t0, rev) => {
           for (let i = 0; i <= N; i++)
             go(t0 + i * 85, () => {
@@ -537,7 +542,7 @@ export const kit = (stage, page, toys, calm, self) => {
         [0, 0, rot(30)],
         [0, 0, rot(45)],
         [0, 0, rot(90)],
-        [-7, 52, rot(90)],
+        [...W.drop, rot(90)],
       ];
     if (spot) peep();
     last.forEach((q, i) => {
@@ -550,11 +555,11 @@ export const kit = (stage, page, toys, calm, self) => {
         let y = 0,
           v = 2,
           n = 0;
-        while (y < 52) {
-          y = Math.min(52, y + v);
+        while (y < W.drop[1]) {
+          y = Math.min(W.drop[1], y + v);
           v += 3;
           const Y = y;
-          go(t + 220 + n++ * 40, () => put(el, (-7 * Y) / 52, Y, rot(90)));
+          go(t + 220 + n++ * 40, () => put(el, (W.drop[0] * Y) / W.drop[1], Y, rot(90)));
         }
         walk(go, t + 220 + n * 40, 50, im('mug'), [
           [0, -2],

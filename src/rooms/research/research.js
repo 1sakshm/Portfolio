@@ -5,7 +5,15 @@ export function vals(r) {
   {
     const s = this.state;
     for (const k of ['eye', 'blink', 'map', 'codec', 'hat', 'colour']) {
-      r['rs_on_' + k] = () => this.setState({ rs_open: k });
+      r['rs_on_' + k] = (e) => {
+        this.setState({ rs_open: k });
+        // on a small screen the paper opens further down than the wall
+        if (e.target.closest('.rs_cut') && matchMedia('(max-width: 999px)').matches)
+          document.querySelector('.rs_gs').scrollIntoView({
+            block: 'start',
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          });
+      };
       r['rs_p_' + k] = s.rs_open === k ? 'true' : 'false';
       r['rs_d_' + k] = s.rs_open === k ? 'block' : 'none';
     }
@@ -31,8 +39,9 @@ export function vals(r) {
       Math.round(me[k] * 100) +
       ' times in 100.';
     const sw = [
-        10.48, 10.48, 10.48, 10.48, 10.43, 10.43, 10.43, 10.32, 10.25, 10.17, 9.67, 9.67, 9.6, 8.7, 8.7, 8.01, 7.8, 6.56, 5.37, 5.29, 4.13,
-        3.38, 3.38, 2.78, 2.68, 2.21, 1.99, 1.99, 1.63, 1.47, 1.47, 1.25, 1.25, 1.18, 1.03, 1.03, 1.03, 0.95, 0.95, 0.95, 0.93,
+        10.48, 10.48, 10.48, 10.48, 10.43, 10.43, 10.43, 10.32, 10.25, 10.17, 9.67, 9.67, 9.6, 8.7, 8.7, 8.01, 7.8, 6.56, 5.37,
+        5.29, 4.13, 3.38, 3.38, 2.78, 2.68, 2.21, 1.99, 1.99, 1.63, 1.47, 1.47, 1.25, 1.25, 1.18, 1.03, 1.03, 1.03, 0.95, 0.95,
+        0.95, 0.93,
       ],
       c = s.rs_cut,
       bx = 46 + (c / 400) * 340;
@@ -240,7 +249,8 @@ export const kit = (stage, page, toys, calm, self) => {
   });
   const turn = (n, f) => {
     const b = sheets[n];
-    b.querySelector('img').style.transform = 'translate(' + (-f * 100) / M.sheet.turns + '%, ' + (-b.dataset.row * 100) / 5 + '%)';
+    b.querySelector('img').style.transform =
+      'translate(' + (-f * 100) / M.sheet.turns + '%, ' + (-b.dataset.row * 100) / 5 + '%)';
   };
   const ring = (n, on) => page.querySelectorAll('.rs_w[data-rs="' + n + '"]').forEach((b) => b.classList.toggle('rs_sw_', on));
   const swing = (n, f) => {

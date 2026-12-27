@@ -3,6 +3,7 @@ import { Live } from './live.js';
 import { withSky, skyState, skyVals } from './sky.js';
 import { toys } from './toys.js';
 import { lamp } from './lamp.js';
+import { PHONE } from './screen.js';
 
 export const ROOMS = ['research', 'projects', 'experience', 'writing', 'contact'];
 const INK = '#23130f';
@@ -79,6 +80,10 @@ export class Building extends withSky(Live) {
     this.clockOn();
     if (this.state.at) this.wake(this.state.at);
     addEventListener('popstate', () => this.catchUp());
+    // a phone that is turned on its side gets the other arrangement of the room, so its things are measured again
+    matchMedia(PHONE).addEventListener('change', () => {
+      if (this.state.at && !this.busy) this.wake(this.state.at);
+    });
   }
 
   q(s) {

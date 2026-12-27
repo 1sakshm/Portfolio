@@ -49,7 +49,7 @@
       /><i style="left: 3.5%; top: 73.1482%; width: 0.25%; height: 1.8518%; background: #9e6238"></i>
       <div class="hm_sg" data-stage="contact" data-late="">
         <div class="ct_live">
-          <img src="/pictures/ct-room.webp" alt="" style="left: 0; top: 0; width: 100%; height: 100%" />
+          <picture><source media="(--phone)" srcset="/pictures/ct-room-p.webp" /><img src="/pictures/ct-room.webp" alt="" style="left: 0; top: 0; width: 100%; height: 100%" /></picture>
           <button
             type="button"
             class="ct_b"
@@ -168,7 +168,7 @@
           ></span>
           <span class="ct_f" data-f="big" data-n="3" style="left: 81%; top: 76.85185%; width: 16%; height: 19.44444%"
             ><img src="/pictures/ct-big.webp" alt="" style="left: 0; top: 0%; width: 300%; height: 100%" /></span
-          ><span class="ct_f" style="left: 85.5%; top: 67.59259%; width: 7%; height: 14.35185%"
+          ><span class="ct_f ct_items" style="left: 85.5%; top: 67.59259%; width: 7%; height: 14.35185%"
             ><span class="ct_f ct_no" data-f="item" data-n="4" style="left: 0%; top: 3.2258%; width: 100%; height: 96.7742%"
               ><img src="/pictures/ct-items.webp" alt="" style="left: 0; top: 0%; width: 400%; height: 100%" /></span
           ></span>
@@ -240,9 +240,7 @@
             <img src="/pictures/ct-mug.webp" alt="" style="left: 12.5%; top: 34.7826%; width: 75%; height: 65.2174%" />
           </button>
         </div>
-        <p class="ct_note" role="status" aria-live="polite"></p>
-        <button type="button" class="ct_tidy">Put everything back</button
-        ><i class="lt_p lt_mo" style="--x: 211; --y: 78; --w: 26; --h: 40; background-image: url(/pictures/nt-l-hook.webp)"></i
+        <i class="lt_p lt_mo" style="--x: 211; --y: 78; --w: 26; --h: 40; background-image: url(/pictures/nt-l-hook.webp)"></i
         ><button
           type="button"
           class="lt_p lt_b lt_up"
@@ -275,6 +273,8 @@
       </div>
     </div>
     <div class="hm_ov" data-late="">
+      <p class="ct_note" role="status" aria-live="polite"></p>
+      <button type="button" class="ct_tidy">Put everything back</button>
       <div class="ct_over">
         <h1 class="ct_h1">Contact</h1>
         <p class="ct_intro">
@@ -355,7 +355,7 @@
                 <span class="ct_back" aria-hidden="true">Put it back</span
                 >[[resume]]<img loading="lazy" class="ct_letter" src="/pictures/ct-resume.webp" alt="" />[[else]]<img loading="lazy" class="ct_letter ct_none" src="/pictures/ct-none.webp" alt="" />[[end]]
               </button>
-              <div class="ct_plate"><span class="ct_name">Resume</span>[[resume]]<a class="ct_go" href="[[=resume]]">Open my resume</a>[[else]]<span class="ct_wait">Still to be added</span>[[end]]</div>
+              <div class="ct_plate"><span class="ct_name">Resume</span>[[resume]]<a class="ct_go" href="[[=resume]]">Open resume</a>[[else]]<span class="ct_wait">Still to be added</span>[[end]]</div>
             </li>
           </ul>
         </div>
@@ -424,7 +424,7 @@
               <p class="ct_p">Still to be added. The file is not here yet.</p>
               <p class="ct_p">For now, the Experience room covers the same ground.</p>
               [[end]]
-              <div class="ct_acts">[[resume]]<a class="ct_link" href="[[=resume]]">Open my resume</a>[[else]][[end]]<button type="button" class="ct_shut" onClick="{{ct_shut}}">Put it back</button></div>
+              <div class="ct_acts">[[resume]]<a class="ct_link" href="[[=resume]]">Open resume</a>[[else]][[end]]<button type="button" class="ct_shut" onClick="{{ct_shut}}">Put it back</button></div>
             </div>
             <img loading="lazy" class="ct_pocket" src="/pictures/ct-pocket-g.webp" alt="" />
           </section>

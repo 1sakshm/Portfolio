@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import esbuild from 'esbuild';
 import { compile } from './compile.mjs';
+import { PHONE, LOW } from '../src/scripts/screen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
   SRC = path.join(ROOT, 'src'),
@@ -16,6 +17,8 @@ export const choose = (html, site) =>
   html
     .replace(/\[\[(\w+)\]\]([\s\S]*?)\[\[else\]\]([\s\S]*?)\[\[end\]\]/g, (m, k, yes, no) => (site[k] ? yes : no))
     .replace(/\[\[=(\w+)\]\]/g, (m, k) => attr(site[k]));
+// (--phone) and (--low) in styles and pages stand for the two small screens described in scripts/screen.js
+const small = (t) => t.replaceAll('(--phone)', PHONE).replaceAll('(--low)', LOW);
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // the order matters: later files win
 const STYLES = [
@@ -64,7 +67,7 @@ export async function build({ quiet = false } = {}) {
     });
 
   // styles and scripts
-  const css = await esbuild.transform(real(STYLES.map((f) => read(f + '.css')).join('\n'), 'styles'), {
+  const css = await esbuild.transform(small(real(STYLES.map((f) => read(f + '.css')).join('\n'), 'styles')), {
     loader: 'css',
     minify: true,
     target: ['chrome111', 'safari16.4', 'firefox115'],
@@ -139,7 +142,7 @@ export async function build({ quiet = false } = {}) {
       .replace('{home}', () => read('home.html'))
       .replace('{room}', () => (at ? read(`rooms/${at}/${at}.html`).replace('{title}', attr(title)) : ''));
     if (at) body = body.replace(/(<img\b)(?=[^>]*\/pictures\/(?:calm|nt-building)\.webp)/g, '$1 loading="lazy"');
-    body = compile(choose(body, site), b.vals()).replace('{boot}', () => `<script>${boot}</script>`);
+    body = small(compile(choose(body, site), b.vals())).replace('{boot}', () => `<script>${boot}</script>`);
     const url = site.url + '/' + at;
     const head = `<!doctype html>
 <html lang="en">

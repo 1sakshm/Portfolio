@@ -17,6 +17,11 @@
 .lt_mo {
   z-index: 0;
   pointer-events: none;
+  visibility: hidden;
+}
+/* a hook without its lamp says nothing, so by day it only shows while the lamp is being fetched or put away */
+:is(.hm_night, .lt_go, .lt_here, .lt_box) .lt_mo {
+  visibility: visible;
 }
 .lt_b {
   z-index: 4;
@@ -249,15 +254,6 @@
   --bx: var(--x);
   --by: var(--y);
 }
-@media (min-width: 1000px) and (max-width: 1279px) {
-  .lt_m_research {
-    --by: 138;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    transform: none;
-    left: max(var(--bx) * var(--n), 808px - 50vw);
-  }
-}
 @media (max-width: 999px) {
   .lt_m:not(.lt_m_contact) {
     --by: 155;
@@ -277,23 +273,27 @@
     padding: 3px 8px;
   }
 }
-@media (max-width: 599px) {
+@media (--phone) {
   .lt_m {
     --bx: var(--px);
     --by: var(--py);
     font-size: 15px;
     gap: 4px;
   }
+  /* these hang on the wall here, so I walk past in front of them */
+  .lt_go :is([data-toy='teal'], [data-toy='amber'], [data-toy='plum'], .ex_gl, [data-k='radio'], [data-k='scales']) {
+    z-index: auto;
+  }
   .lt_m span {
     padding: 3px 8px;
   }
 }
-@media (max-width: 599px) {
+@media (--phone) {
   .rs_ball {
     left: 66.25%;
   }
 }
-@media (max-width: 599px) {
+@media (--phone) {
   .hm_gl {
     --x: var(--px) !important;
     --y: var(--py) !important;

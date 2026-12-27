@@ -51,14 +51,6 @@
     background: #452028;
   }
 }
-.hm_sw {
-  --n: 4px;
-}
-@media (max-width: 999px) {
-  .hm_sw {
-    --n: 2px;
-  }
-}
 .hm_ws {
   position: absolute;
   z-index: 2;

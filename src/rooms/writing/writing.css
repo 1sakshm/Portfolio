@@ -1,10 +1,5 @@
 .wr_over {
-  position: absolute;
-  top: 12.5%;
-  left: max(9.5%, calc(50% - 50vw + clamp(20px, 5vw, 72px)));
-  width: 560px;
-  color: var(--t23130f);
-  font-family: Gabarito, 'Trebuchet MS', sans-serif;
+  width: calc(140 * var(--n));
 }
 .wr_h1 {
   margin: 0;
@@ -26,7 +21,7 @@
 .wr_room {
   position: relative;
   z-index: 1;
-  margin-top: -172px;
+  margin-top: calc(56px - 57 * var(--n));
   padding: 0 clamp(20px, 5vw, 72px) 56px;
   background: transparent;
   color: var(--tffffff);
@@ -481,7 +476,7 @@
     font-size: 84px;
   }
   .wr_room {
-    margin-top: 0;
+    margin-top: calc(118px - 59 * var(--n));
   }
   .wr_case {
     flex-direction: column;
@@ -564,7 +559,7 @@
   }
 }
 .wr_live {
-  --wr_u: 4px;
+  --wr_u: var(--n);
   --wr_n: 0;
   position: absolute;
   inset: 0;
@@ -1181,8 +1176,8 @@
   width: calc(var(--wr_u) * 146);
   height: calc(var(--wr_u) * 114);
   top: calc(var(--wr_u) * 26);
-  left: min(1000px, calc(50% + 50vw - 624px));
-  left: round(down, min(1000px, calc(50% + 50vw - 624px)), 1px);
+  left: min(var(--wr_u) * 250, 50% + 50vw - var(--wr_u) * 146 - 40px);
+  left: round(down, min(var(--wr_u) * 250, 50% + 50vw - var(--wr_u) * 146 - 40px), 1px);
   transform-origin: 50% 100%;
 }
 .wr_bar {
@@ -1190,7 +1185,7 @@
   z-index: 8;
   left: 50%;
   transform: translateX(-50%);
-  top: 636px;
+  top: calc(159 * var(--n));
   width: min(1240px, calc(100vw - 2 * clamp(20px, 5vw, 72px)));
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) 208px 56px;
@@ -1289,25 +1284,14 @@
   margin: 0;
   width: max-content;
 }
+.wr_below .wr_in {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
 .wr_below .wr_hint {
   margin-top: 4px;
 }
 @media (max-width: 999px) {
-  .wr_live {
-    --wr_u: 2px;
-  }
-  .wr_near {
-    display: block;
-  }
-  .wr_shf .wr_b {
-    pointer-events: none;
-  }
-  .wr_zoom .wr_near {
-    display: none;
-  }
-  .wr_zoom .wr_shf .wr_b {
-    pointer-events: auto;
-  }
   .wr_peep {
     width: 44px !important;
     height: 44px !important;
@@ -1325,13 +1309,13 @@
     margin: 0;
   }
   .wr_big {
-    top: 36px;
+    top: calc(var(--wr_u) * 18);
     left: 50%;
     left: round(down, 50%, 1px);
-    margin-left: -134px;
+    margin-left: calc(var(--wr_u) * -67);
   }
   .wr_bar {
-    top: 314px;
+    top: calc(157 * var(--n));
     grid-template-columns: 48px minmax(0, 1fr) 48px;
     grid-template-areas: 's s s' 'l t r';
     grid-template-rows: 70px 44px;
@@ -1352,7 +1336,18 @@
     display: none;
   }
   .wr_below {
+    position: relative;
     padding-top: 12px;
+  }
+  /* on the front of the desk, until something else is said there */
+  .wr_below .wr_hint {
+    position: absolute;
+    left: 0;
+    top: -98px;
+    margin: 0;
+  }
+  [data-pg='writing']:has(.wr_says:not(:empty), .wr_step:not(.wr_no), .wr_tidy:not(.wr_off)) .wr_below .wr_hint {
+    visibility: hidden;
   }
 }
 @media (max-width: 999px) {
@@ -1360,11 +1355,84 @@
     height: 46px;
   }
 }
-@media (min-width: 1000px) and (max-width: 1300px) {
-  .wr_big {
-    --wr_u: 3px;
-    top: 120px;
-    left: calc(50% + 50vw - 478px);
-    left: round(down, calc(50% + 50vw - 478px), 1px);
+/* a finger needs more room than these books have, so the first tap on a shelf steps up to it */
+@media (max-width: 999px), (hover: none) {
+  .wr_near {
+    display: block;
+  }
+  .wr_shf .wr_b {
+    pointer-events: none;
+  }
+  .wr_zoom .wr_near {
+    display: none;
+  }
+  .wr_zoom .wr_shf .wr_b {
+    pointer-events: auto;
+  }
+}
+/* a phone: the two shelves from the right of the room hang next to each other over the left one, the mug stands on them,
+   and the lamp is on my other side */
+@media (--phone) {
+  .wr_rm,
+  .wr_desk {
+    background-image: url(/pictures/wr-room-p.webp);
+  }
+  .wr_shf_r {
+    position: absolute;
+    left: calc(var(--wr_u) * -187);
+    top: calc(var(--wr_u) * -62);
+  }
+  .wr_su {
+    left: calc(var(--wr_u) * 220) !important;
+    top: calc(var(--wr_u) * 10) !important;
+  }
+  .wr_sq {
+    left: calc(var(--wr_u) * 137) !important;
+    top: calc(var(--wr_u) * 29) !important;
+  }
+  .wr_long {
+    left: calc(var(--wr_u) * 248) !important;
+    top: calc(var(--wr_u) * 43) !important;
+  }
+  .wr_bird {
+    left: calc(var(--wr_u) * 227) !important;
+    top: calc(var(--wr_u) * 10) !important;
+  }
+  .wr_z {
+    margin-left: calc(var(--wr_u) * 16);
+  }
+  .wr_pan [data-k='lamp'] {
+    left: calc(var(--wr_u) * 247) !important;
+  }
+  .wr_pan [data-k='pile'] {
+    left: calc(var(--wr_u) * 111) !important;
+  }
+  .wr_pan [data-k='mug'] {
+    left: calc(var(--wr_u) * 184) !important;
+    top: calc(var(--wr_u) * 21) !important;
+  }
+  .wr_pan [data-k='near_u'] {
+    left: calc(var(--wr_u) * 218) !important;
+    top: calc(var(--wr_u) * 9) !important;
+  }
+  .wr_pan [data-k='near_r'] {
+    left: calc(var(--wr_u) * 111) !important;
+    top: calc(var(--wr_u) * 10) !important;
+  }
+  .wr_bar {
+    width: calc(100vw - 2 * max(20px, var(--pad)));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 's' 't';
+    justify-items: start;
+  }
+  .wr_say {
+    text-align: left;
+  }
+  .wr_tidy,
+  .wr_step {
+    justify-self: start;
+  }
+  .wr_look {
+    display: none;
   }
 }

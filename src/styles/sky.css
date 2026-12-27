@@ -1,6 +1,7 @@
+/* sky and earth go on past the edges of the screen: the zoom into a room looks there for a moment */
 .sk_ph {
   position: absolute;
-  inset: 0;
+  inset: 0 -100vw;
   visibility: hidden;
   background: #96c8e2 url(/pictures/nt-sky-day.webp) 0 100% / 16px 760px repeat-x;
   image-rendering: pixelated;
@@ -253,6 +254,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  overflow: visible clip;
   pointer-events: none;
   z-index: 0;
 }
@@ -319,18 +321,18 @@
 }
 .sk_c2 {
   top: auto;
-  bottom: calc(232px - var(--dn));
+  bottom: max(20px, var(--sh) * 0.29 - 112px);
   animation-duration: 165s;
   animation-delay: -50s;
 }
 .sk_c3 {
-  top: 112px;
+  top: min(112px, var(--sh) * 0.15);
   animation-duration: 260s;
   animation-delay: -106s;
 }
 .sk_c4 {
   top: auto;
-  bottom: calc(140px - var(--dn) * 0.5);
+  bottom: max(6px, var(--sh) * 0.13 - 40px);
   animation-duration: 290s;
   animation-delay: -62s;
 }
@@ -421,11 +423,24 @@
   position: relative;
   z-index: 2;
   height: var(--so);
-  background: #583c2e;
+  --earth: #583c2e;
+  background: var(--earth);
+  box-shadow:
+    100vw 0 var(--earth),
+    -100vw 0 var(--earth);
   transition: background-color 1.6s linear;
 }
+.sk_soil::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -100vw;
+  right: -100vw;
+  height: 100vh;
+  background: var(--earth);
+}
 .nt_night .sk_soil {
-  background: #2a1e19;
+  --earth: #2a1e19;
 }
 .sk_g {
   position: absolute;
@@ -730,12 +745,19 @@
     --u: 1.5px;
     --ox: calc(100vw - var(--pad) - 88px);
   }
+  .nt_morning .sk_sun {
+    transform: translate(calc(var(--pad) - 10px), calc(40px - var(--roof)));
+  }
 }
 @media (max-width: 599px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
   .sk_orb {
     --u: 1px;
     --ox: calc(100vw - 66px);
     --top: calc(var(--roof) - 24px);
+  }
+  /* the words reach down to the roof here, so the sun comes up from behind it */
+  .nt_morning .sk_sun {
+    transform: translate(calc(var(--pad) - 10px), calc(56px - var(--roof)));
   }
 }
 @keyframes sk_tick {

@@ -1,11 +1,6 @@
 .rs_t {
-  position: absolute;
-  top: 8.4%;
-  left: calc(50% - min(50vw, 800px) + clamp(20px, 5vw, 72px));
-  width: 600px;
-  color: var(--t23130f);
+  width: calc(160 * var(--n));
 }
-.rs_t h1,
 .rs_t2 h1 {
   margin: 0;
   font-family: 'Jersey 10', Gabarito, sans-serif;
@@ -13,7 +8,6 @@
   font-size: 92px;
   line-height: 0.86;
 }
-.rs_t p,
 .rs_t2 p {
   margin: 10px 0 0;
   font-size: 19px;
@@ -51,8 +45,9 @@
   right: 0;
 }
 .rs_w.rs_wr span {
-  left: auto;
-  right: 0;
+  left: calc(63.2% + 4 * var(--n));
+  right: auto;
+  margin-left: 0;
   top: 0;
   bottom: auto;
 }
@@ -128,7 +123,7 @@
   outline: 3px solid var(--lfff3df);
   outline-offset: 2px;
 }
-@media (min-width: 1280px) {
+@media (min-width: 1000px) {
   .rs_mb[aria-pressed='true'] {
     outline: 4px solid var(--lc4382c);
     outline-offset: 3px;
@@ -142,8 +137,8 @@
 @media (max-width: 999px) {
   .rs_back {
     right: auto;
-    left: calc(50% - min(50vw, 400px) + 20px);
-    top: 306px;
+    left: calc(50% - min(50vw, 200 * var(--n)) + 20px);
+    top: calc(153 * var(--n));
   }
 }
 .rs_w span {
@@ -182,6 +177,7 @@
 }
 .rs_gs {
   display: none;
+  scroll-margin-top: 20px;
   grid-template-columns: repeat(6, 96px);
   gap: 14px 14px;
   justify-content: center;
@@ -226,7 +222,7 @@
 .rs_desk {
   position: relative;
   z-index: 1;
-  margin-top: -152px;
+  margin-top: calc(-38 * var(--n));
   padding: 0 clamp(20px, 5vw, 72px) 76px;
   color: var(--t23130f);
   font:
@@ -516,21 +512,13 @@
   text-underline-offset: 4px;
   padding: 10px 0;
 }
-@media (min-width: 1000px) and (max-width: 1279px) {
-  .rs_t p {
-    max-width: calc(50vw - 64px);
-  }
-}
-@media (max-width: 1279px) {
+@media (max-width: 999px) {
   .rs_w {
     display: none;
   }
   .rs_gs {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 144px));
-  }
-  .rs_desk {
-    margin-top: -188px;
   }
 }
 @media (max-width: 999px) {
@@ -545,10 +533,10 @@
     font-size: 72px;
   }
   .rs_gs {
-    grid-template-columns: repeat(6, 96px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .rs_desk {
-    margin-top: -84px;
+    margin-top: calc(-42 * var(--n));
     padding-bottom: 52px;
   }
   .rs_p {
@@ -568,10 +556,6 @@
   }
 }
 @media (max-width: 719px) {
-  .rs_gs {
-    grid-template-columns: repeat(3, minmax(0, 96px));
-    gap: 16px 18px;
-  }
   .rs_p {
     padding: 22px 16px 12px;
     box-shadow: 6px 6px 0 var(--l6b4226);
@@ -596,5 +580,17 @@
   }
   .rs_sw span {
     font-size: 13px;
+  }
+}
+/* a phone sees the middle of this wall: the photo and the map. The six papers are right below it */
+@media (--phone) {
+  .rs_cut[data-rs]:not([data-rs='codec']) {
+    visibility: hidden;
+  }
+}
+@media (max-width: 599px) {
+  .rs_gs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 18px;
   }
 }
