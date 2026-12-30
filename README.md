@@ -1,5 +1,9 @@
 # Saksham Sharma's portfolio
 
+**[saksharma.tech](https://saksharma.tech)**
+
+[![The building goes up as the address is typed, then a run through the projects](docs/portfolio.gif)](https://saksharma.tech)
+
 A pixel-art building with five rooms: Research, Projects, Experience, Writing and Contact. Clicking a room zooms into it. The sky follows the visitor's clock.
 
 It is a plain static site. Nothing runs on a server, nothing is loaded from other sites, and there is no tracking.
